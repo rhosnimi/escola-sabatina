@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escola Sabatina — Bênçãos da palavra profética</title>
+  <style>
+    /* =================================================================
+       PALETA DE CORES — Azul-marinho profundo (#0f2744) e Dourado
+       ================================================================= */
+    :root {
+      --navy: #0f2744;
+      --navy-deep: #091a2e;
+      --navy-soft: #1a3a63;
+      --gold: #c9a227;
+      --gold-bright: #d4af37;
+      --gold-soft: rgba(201, 162, 39, 0.14);
+
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8f9fc;
+      --text: #1b2a3d;
+      --text-muted: #5a6a7e;
+      --border: #dde3ec;
+      --shadow: 0 8px 24px rgba(15, 39, 68, 0.08);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --success: #1f7a4c;
+      --success-bg: rgba(31, 122, 76, 0.12);
+      --danger: #b42318;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #08121f;
+      --surface: #0f2138;
+      --surface-alt: #132a46;
+      --text: #f1f5f9;
+      --text-muted: #a6b7cc;
+      --border: #203a5c;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --success: #4ade80;
+      --success-bg: rgba(74, 222, 128, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =================================================================
+       CABEÇALHO
+       ================================================================= */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 65%, var(--navy-soft) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold-bright);
+      padding: 16px 0;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .brand-text p {
+      font-size: 0.85rem;
+      color: #e7cb6b;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-header:hover {
+      background: rgba(212, 175, 55, 0.22);
+      transform: translateY(-1px);
+    }
+
+    /* =================================================================
+       CONTEÚDO PRINCIPAL
+       ================================================================= */
+    main {
+      flex: 1;
+      padding: 20px 0 36px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 18px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* BARRA DE PROGRESSO */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .progress-percent {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* GRADE DOS 7 DIAS */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .days-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 440px) {
+      .days-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .day-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 10px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+      position: relative;
+      min-height: 68px;
+    }
+
+    .day-btn .day-short {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .day-btn .day-date {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .day-btn .day-status {
+      font-size: 0.75rem;
+      margin-top: 2px;
+    }
+
+    .day-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .day-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--gold-bright);
+      box-shadow: 0 4px 12px rgba(15, 39, 68, 0.28);
+    }
+
+    .day-btn.active .day-date {
+      color: #e7cb6b;
+    }
+
+    .day-btn.completed:not(.active) {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .day-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* CONTEÚDO DO DIA */
+    .lesson-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lesson-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(201, 162, 39, 0.45);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lesson-title {
+      font-size: 1.45rem;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    html[data-theme="dark"] .lesson-title {
+      color: #ffffff;
+    }
+
+    /* VERSO PARA MEMORIZAR (SÁBADO) */
+    .memory-verse-box {
+      background: linear-gradient(135deg, var(--gold-soft) 0%, rgba(15, 39, 68, 0.04) 100%);
+      border: 1px solid rgba(201, 162, 39, 0.5);
+      border-left: 4px solid var(--gold-bright);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .memory-verse-box .box-label {
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .memory-verse-box p {
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .memory-verse-box .memory-ref {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    html[data-theme="dark"] .memory-verse-box .memory-ref {
+      color: #e7cb6b;
+    }
+
+    /* REFERÊNCIA BÍBLICA */
+    .bible-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+
+    .bible-box strong {
+      color: var(--gold);
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    /* CONTROLES DE ÁUDIO */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn-audio {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-audio:hover:not(:disabled) {
+      background: var(--navy-soft);
+    }
+
+    .btn-audio.secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-audio:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .speed-select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .audio-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-left: auto;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      animation: pulse 1.2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    /* SEÇÕES DO ESTUDO */
+    .section-block {
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    html[data-theme="dark"] .section-title {
+      color: #e7cb6b;
+    }
+
+    .teacher-text p {
+      margin-bottom: 10px;
+      color: var(--text);
+      font-size: 0.98rem;
+    }
+
+    .tip-box {
+      background: var(--gold-soft);
+      border: 1px solid rgba(201, 162, 39, 0.45);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.95rem;
+    }
+
+    .reflection-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .save-status {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--success);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .save-status.visible {
+      opacity: 1;
+    }
+
+    .reflection-prompt {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+
+    textarea#notesTextarea {
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    textarea#notesTextarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+
+    /* BOTÃO PRINCIPAL */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+      color: #ffffff;
+      border: 1px solid var(--gold-bright);
+      border-radius: var(--radius-sm);
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(15, 39, 68, 0.25);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      border-radius: var(--radius-sm);
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    /* TELA DE PARABÉNS */
+    .completion-card {
+      text-align: center;
+      padding: 28px 22px;
+    }
+
+    .completion-trophy {
+      font-size: 3rem;
+      margin-bottom: 8px;
+    }
+
+    .completion-card h2 {
+      font-size: 1.7rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    html[data-theme="dark"] .completion-card h2 {
+      color: #e7cb6b;
+    }
+
+    .completion-subtitle {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 22px;
+    }
+
+    .summary-list {
+      text-align: left;
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .summary-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .summary-item h3 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      color: var(--navy);
+    }
+
+    html[data-theme="dark"] .summary-item h3 {
+      color: #ffffff;
+    }
+
+    .summary-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+    }
+
+    .completion-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .copy-feedback {
+      font-size: 0.85rem;
+      color: var(--success);
+      font-weight: 600;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    /* RODAPÉ (LIMPO, SEM LOGO) */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 0 28px;
+      margin-top: auto;
+      background: var(--surface);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 18, 31, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold-bright);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    .modal-box h2 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: var(--navy);
+    }
+
+    html[data-theme="dark"] .modal-box h2 {
+      color: #ffffff;
+    }
+
+    .modal-box p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    @media print {
+      .site-header, .days-grid, .audio-bar, .footer-inner, .completion-actions {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =================================================================
+       CABEÇALHO — Logo compacto SVG inline + Título + Modo Claro/Escuro
+       ================================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <!-- Logo SVG inline compacto (~44px): círculo azul-marinho com borda dourada, Bíblia aberta branca, chama dourada em 3 línguas/curvas e cruz branca -->
+        <svg class="brand-logo" width="44" height="44" viewBox="0 0 100 100" role="img" aria-label="Logo Igreja Adventista do Sétimo Dia">
+          <circle cx="50" cy="50" r="46" fill="#0f2744" stroke="#d4af37" stroke-width="5" />
+          <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(212,175,55,0.35)" stroke-width="1.2" />
+          <!-- Chama dourada estilizada em três línguas/curvas -->
+          <path d="M50 14 C56 24, 59 31, 55 40 C53 44, 51 47, 50 49 C49 47, 47 44, 45 40 C41 31, 44 24, 50 14 Z" fill="#d4af37" />
+          <path d="M35 28 C33 36, 36 44, 45 49 C42 44, 41 39, 43 34 C44 31, 41 29, 35 28 Z" fill="#e7cb6b" />
+          <path d="M65 28 C67 36, 64 44, 55 49 C58 44, 59 39, 57 34 C56 31, 59 29, 65 28 Z" fill="#e7cb6b" />
+          <!-- Cruz branca no centro -->
+          <path d="M48.4 26 H51.6 V33.5 H58 V36.5 H51.6 V47.5 H48.4 V36.5 H42 V33.5 H48.4 Z" fill="#ffffff" />
+          <!-- Bíblia aberta branca na base -->
+          <path d="M22 57 C31 53, 41 53, 50 59 C59 53, 69 53, 78 57 V75 C69 71, 59 71, 50 77 C41 71, 31 71, 22 75 Z" fill="#ffffff" />
+          <path d="M50 59 V77" stroke="#0f2744" stroke-width="2.2" />
+          <path d="M28 63 Q36 61 45 64 M28 68 Q36 66 45 69 M55 64 Q64 61 72 63 M55 69 Q64 66 72 68" stroke="#c9a227" stroke-width="1.5" stroke-linecap="round" fill="none" />
+        </svg>
+        <div class="brand-text">
+          <h1>Escola Sabatina</h1>
+          <p>Bênçãos da palavra profética — 19/12 a 25/12</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-header" id="themeToggleBtn" aria-label="Alternar modo claro e escuro">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel">Modo Escuro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================================================================
+       CONTEÚDO PRINCIPAL
+       ================================================================= -->
+  <main class="container">
+    <!-- PROGRESSO E NAVEGAÇÃO DOS 7 DIAS -->
+    <section class="card" aria-label="Progresso semanal">
+      <div class="progress-header">
+        <span id="progressCount">0 de 7 dias concluídos</span>
+        <span class="progress-percent" id="progressPercent">0%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <nav class="days-grid" id="daysGrid" aria-label="Dias da semana"></nav>
+    </section>
+
+    <!-- CARTÃO DO DIA ATIVO -->
+    <article class="card" id="lessonCard">
+      <div class="lesson-top">
+        <div>
+          <span class="lesson-badge" id="lessonBadge">Sábado • 19/12/2026</span>
+          <h2 class="lesson-title" id="lessonTitle">Bênçãos da palavra profética</h2>
+        </div>
+      </div>
+
+      <!-- Verso para memorizar (exibido no Sábado) -->
+      <div class="memory-verse-box hidden" id="memoryVerseBox">
+        <div class="box-label">Verso para Memorizar</div>
+        <p id="memoryVerseText"></p>
+        <div class="memory-ref" id="memoryVerseRef"></div>
+      </div>
+
+      <!-- Leitura bíblica sugerida -->
+      <div class="bible-box">
+        <strong>Leitura bíblica sugerida</strong>
+        <span id="bibleRefText"></span>
+      </div>
+
+      <!-- Leitor em voz alta (Web Speech API pt-BR) -->
+      <div class="audio-bar" aria-label="Controles de leitura em voz alta">
+        <button type="button" class="btn-audio" id="listenBtn">🔊 Ouvir resumo</button>
+        <button type="button" class="btn-audio secondary" id="pauseBtn" disabled>⏸ Pausar</button>
+        <button type="button" class="btn-audio secondary" id="resumeBtn" disabled>▶ Continuar</button>
+        <button type="button" class="btn-audio secondary" id="stopBtn" disabled>⏹ Parar</button>
+        <select id="speedSelect" class="speed-select" aria-label="Velocidade da leitura">
+          <option value="0.85">0.85x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+        </select>
+        <span class="audio-indicator hidden" id="audioIndicator">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="audioStatusText">Lendo...</span>
+        </span>
+      </div>
+
+      <!-- Explicação do Professor -->
+      <section class="section-block">
+        <h3 class="section-title">📖 Explicação do Professor</h3>
+        <div class="teacher-text" id="teacherExplanation"></div>
+      </section>
+
+      <!-- Dica Prática -->
+      <section class="section-block">
+        <h3 class="section-title">💡 Dica prática para o dia</h3>
+        <div class="tip-box" id="practicalTip"></div>
+      </section>
+
+      <!-- Pergunta de Reflexão + Anotações -->
+      <section class="section-block">
+        <div class="reflection-header">
+          <h3 class="section-title" style="margin-bottom:0;">✍️ Reflexão pessoal</h3>
+          <span class="save-status" id="saveStatus">✓ Salvo</span>
+        </div>
+        <p class="reflection-prompt" id="reflectionQuestion"></p>
+        <textarea id="notesTextarea" placeholder="Escreva aqui suas anotações, aprendizados ou oração para o dia..."></textarea>
+      </section>
+
+      <button type="button" class="btn-primary" id="completeDayBtn">
+        Concluir e liberar próximo dia
+      </button>
+    </article>
+
+    <!-- TELA DE PARABÉNS (7 DIAS CONCLUÍDOS) -->
+    <section class="card completion-card hidden" id="completionCard">
+      <div class="completion-trophy" aria-hidden="true">🏆</div>
+      <h2 id="completionTitle">Parabéns!</h2>
+      <p class="completion-subtitle" id="completionSubtitle"></p>
+
+      <div class="summary-list" id="summaryList"></div>
+
+      <div class="completion-actions">
+        <button type="button" class="btn-secondary" id="copySummaryBtn">📋 Copiar resumo e anotações</button>
+        <button type="button" class="btn-secondary" onclick="window.print()">🖨 Imprimir resumo</button>
+      </div>
+      <div class="copy-feedback" id="copyFeedback"></div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       RODAPÉ (LIMPO, SEM LOGO)
+       ================================================================= -->
+  <footer>
+    <div class="container footer-inner">
+      <span>Lição 13 • 4º Trimestre de 2026 • Dados salvos localmente neste navegador</span>
+      <button type="button" class="btn-danger-outline" id="resetWeekBtn">Reiniciar semana</button>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       MODAL DE CONFIRMAÇÃO — REINICIAR SEMANA
+       ================================================================= -->
+  <div class="modal-backdrop hidden" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-box">
+      <h2 id="resetModalTitle">Reiniciar esta semana?</h2>
+      <p>
+        Isso limpará todos os dias concluídos e as anotações desta semana. Deseja continuar?
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="cancelResetBtn">Cancelar</button>
+        <button type="button" class="btn-danger-outline" id="confirmResetBtn">Sim, reiniciar semana</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       JAVASCRIPT — Lógica, Estado, Persistência e Web Speech API
+       ================================================================= -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ------------------------------------------------------------------
+         CONTEÚDO DOS 7 DIAS — "Bênçãos da palavra profética" (4T2026)
+         Período: Sábado, 19/12/2026 a Sexta-feira, 25/12/2026
+         ------------------------------------------------------------------ */
+      const LESSONS = [
+        {
+          id: 0,
+          shortDay: "Sáb",
+          fullDay: "Sábado",
+          date: "19/12/2026",
+          title: "Bênçãos da palavra profética",
+          memoryVerse: {
+            text: "“Toda a Escritura é inspirada por Deus e útil para o ensino, para a repreensão, para a correção, para a educação na justiça, a fim de que o servo de Deus seja perfeito e perfeitamente habilitado para toda boa obra.”",
+            ref: "2 Timóteo 3:16, 17"
+          },
+          bibleRef: "2 Pedro 1:18, 19; 2 Timóteo 3:16, 17",
+          teacher: [
+            "Querida classe, que alegria começarmos juntos o estudo da Lição 13: “Bênçãos da palavra profética”. Pense por um instante: você confiaria em atravessar uma estrada escura à noite sem farol? Claro que não! Pois é exatamente assim que o apóstolo Pedro descreve a nossa caminhada neste mundo sem a Palavra de Deus.",
+            "Um ponto muito especial desta abertura é lembrar que Deus nunca nos pede uma fé cega. Quando olhamos para a natureza — as estrelas, a perfeição do corpo humano, o ciclo das estações — já vemos marcas claras de um Criador sábio e amoroso. Mas Deus foi ainda além: Ele não quis apenas deixar pistas na natureza; Ele quis falar diretamente conosco por meio dos profetas.",
+            "Pedro esteve com Jesus no monte da transfiguração e ouviu com os próprios ouvidos a voz do Pai vinda do céu. Mesmo tendo vivido uma experiência tão marcante, ele disse algo impressionante em 2 Pedro 1:19: “Temos ainda mais segura a palavra profética”. Isso significa que a Bíblia é um alicerce mais firme do que qualquer emoção ou experiência passageira.",
+            "Nosso verso para memorizar (2 Timóteo 3:16, 17) completa essa ideia de forma prática: toda a Escritura é útil para ensinar o que é certo, mostrar onde precisamos mudar, corrigir o caminho e nos educar na justiça. Ou seja, a profecia não é um assunto complicado só para teólogos; ela é uma ferramenta diária para nos preparar para toda boa obra.",
+            "Nesta semana, vamos descobrir como o dom de profecia aponta para Jesus, reafirma a Bíblia, nos protege do engano, consola o nosso coração e une a igreja. Convido você a abrir o coração em oração antes de cada estudo diário. Quando chegamos à Palavra com humildade, o Espírito Santo ilumina cada linha e transforma o estudo em um encontro real com Deus."
+          ],
+          tip: "Leia 2 Timóteo 3:16, 17 em voz alta hoje e anote em qual área da vida você mais precisa de ensino, correção ou ânimo.",
+          reflection: "Como a confiança na Bíblia como Palavra inspirada muda a forma como você toma decisões no dia a dia?"
+        },
+        {
+          id: 1,
+          shortDay: "Dom",
+          fullDay: "Domingo",
+          date: "20/12/2026",
+          title: "A profecia exalta Cristo",
+          bibleRef: "1 Coríntios 2:2; Gálatas 6:14; João 1:1-5",
+          teacher: [
+            "Olá, turma! No estudo de hoje, a lição nos leva ao coração de toda a mensagem profética: Jesus Cristo. Às vezes, algumas pessoas pensam que estudar profecia serve apenas para matar a curiosidade sobre o futuro ou entender datas e símbolos difíceis. Mas a Bíblia nos mostra que o grande objetivo de cada profecia é muito maior e mais bonito: exaltar a Cristo.",
+            "O inimigo de Deus sabe o quanto a mensagem profética é poderosa para aproximar as pessoas do Salvador. Por isso, em Apocalipse 12:17, vemos que ele fica irado com a igreja remanescente — justamente o povo que guarda os mandamentos de Deus e tem o testemunho de Jesus, que Apocalipse 19:10 identifica como o espírito de profecia.",
+            "Quando lemos 1 Coríntios 2:2, Paulo nos dá uma aula de foco espiritual. Ele era um homem extremamente culto, mas disse que decidiu não saber nada entre os irmãos senão a Jesus Cristo, e este crucificado. E em Gálatas 6:14 ele reforça: a sua única glória era a cruz de Cristo. Toda a nossa vida cristã e todo o nosso estudo bíblico precisam girar em torno de Jesus.",
+            "Já em João 1:1-5, aprendemos que Jesus é o Verbo eterno — Aquele que já existia antes de todas as coisas, criou o universo e é a verdadeira luz que brilha nas trevas. Imagine que maravilha: o mesmo Jesus que desenhou as galáxias foi quem enviou as mensagens pelos profetas e também foi quem deu a vida na cruz por cada um de nós.",
+            "Por isso, sempre que você abrir uma profecia na Bíblia, não procure primeiro por mistérios ou curiosidades. Procure por Jesus! Ele é o fio dourado que costura todo o Antigo e o Novo Testamento. Quando nosso coração se abre para Ele, a profecia deixa de ser apenas informação na mente e vira esperança viva na alma."
+          ],
+          tip: "Ao estudar qualquer profecia bíblica nesta semana, pergunte primeiro: “O que esse texto revela sobre o caráter e a obra de Jesus?”",
+          reflection: "De que maneira saber que o Criador do Universo é o mesmo que morreu por nós fortalece sua esperança hoje?"
+        },
+        {
+          id: 2,
+          shortDay: "Seg",
+          fullDay: "Segunda",
+          date: "21/12/2026",
+          title: "A profecia reafirma a Bíblia",
+          bibleRef: "2 Pedro 1:21; 2 Timóteo 3:16, 17; Lucas 24:27",
+          teacher: [
+            "Bom dia, classe! Hoje vamos conversar sobre um teste infalível para reconhecer se uma mensagem vem realmente de Deus: o verdadeiro dom de profecia sempre reafirma e exalta a Bíblia. Ele nunca tenta substituir as Escrituras nem se colocar acima delas; pelo contrário, funciona como uma seta que sempre aponta de volta para a Palavra.",
+            "Em 2 Pedro 1:21, a Bíblia explica como ela mesma nasceu: nenhum profeta escreveu apenas o que achava ou inventou ideias por vontade própria. Homens e mulheres falaram da parte de Deus, movidos pelo Espírito Santo. É por isso que, mesmo sendo escrita ao longo de séculos por pessoas diferentes, a Bíblia tem uma unidade perfeita.",
+            "Hoje nós temos uma bênção enorme: podemos carregar a Bíblia inteira no celular ou tê-la na cabeceira da cama. Mas nem sempre foi assim. Nos dias de Jesus, apenas rolos do Antigo Testamento existiam, e muita gente comum dependia de ouvir a leitura nas sinagogas. Valorize o acesso que você tem hoje à Palavra de Deus!",
+            "Veja o exemplo maravilhoso de Lucas 24:27, no caminho de Emaús. Dois discípulos estavam tristes e desanimados depois da cruz. Jesus se aproximou deles e, antes mesmo de revelar Seu rosto, abriu as Escrituras — começando por Moisés e todos os profetas — para explicar o que estava escrito sobre Ele. Foi a Palavra que devolveu o ânimo e fez o coração deles arder de novo.",
+            "Que lição preciosa para nós! Se o próprio Jesus, que é a Palavra viva, usou a Bíblia escrita para fortalecer os discípulos, quanto mais nós precisamos dela todos os dias. O verdadeiro dom de profecia nunca nos afasta da Bíblia; ele nos faz amá-la ainda mais e viver segundo seus ensinamentos."
+          ],
+          tip: "Reserve 15 minutos sem distrações para ler Lucas 24:13-32 e observe como Jesus usou as Escrituras para aquecer o coração dos discípulos.",
+          reflection: "Por que Jesus primeiro direcionou os discípulos às Escrituras antes de se revelar pessoalmente?"
+        },
+        {
+          id: 3,
+          shortDay: "Ter",
+          fullDay: "Terça",
+          date: "22/12/2026",
+          title: "A profecia é o detector da verdade divina",
+          bibleRef: "2 Timóteo 4:1-5; Mateus 4:4; João 8:32",
+          teacher: [
+            "Queridos alunos, parem para pensar em quantas igrejas, opiniões e vídeos religiosos existem hoje no mundo. Um diz uma coisa, outro ensina o oposto — e todos costumam dizer que estão certos! No meio de tanta confusão, como saber onde está a verdade? É aí que a Palavra profética age como um verdadeiro detector da verdade divina.",
+            "Desde o jardim do Éden, a estratégia favorita do inimigo sempre foi misturar um pouco de verdade com uma pitada de erro para confundir a mente humana. Ele tentou fazer isso até com Jesus no deserto. Mas qual foi a arma que Jesus usou em Mateus 4:4? Ele não discutiu nem entrou em debate longo; Ele simplesmente respondeu: “Está escrito!”.",
+            "Em 2 Timóteo 4:1-5, Paulo já avisava que chegaria um tempo em que muitas pessoas não iriam querer ouvir a verdade da Palavra. Em vez disso, procurariam professores que dissessem apenas o que elas gostam de ouvir, agradando aos seus desejos. Paulo deixou um conselho sério: pregue a Palavra, esteja preparado e permaneça firme na verdade.",
+            "Para quem ama a verdade de coração sincero, Jesus fez uma promessa linda em João 8:32: “Conhecereis a verdade, e a verdade vos libertará”. A Palavra profética separa com clareza a luz das trevas, ajudando-nos a enxergar ensinos bíblicos fundamentais — como o sábado do Senhor e a verdade sobre o estado dos mortos — sem cair em enganos.",
+            "Por isso, classe, nunca tenham preguiça de conferir na Bíblia tudo o que ouvem. Estudar a lição e ler as Escrituras com oração é a melhor proteção espiritual que podemos ter nos dias de hoje."
+          ],
+          tip: "Diante de qualquer ensinamento ou dúvida espiritual nesta semana, confira sempre no texto bíblico completo e no contexto em que foi escrito.",
+          reflection: "Qual princípio bíblico tem sido mais importante para você manter os pés firmes diante das confusões deste tempo?"
+        },
+        {
+          id: 4,
+          shortDay: "Qua",
+          fullDay: "Quarta",
+          date: "23/12/2026",
+          title: "A profecia consola o povo de Deus",
+          bibleRef: "Mateus 11:28, 29; Isaías 40:1-5; 2 Coríntios 1:3, 4",
+          teacher: [
+            "Que bom estarmos juntos em mais um dia de estudo! Às vezes, quando falamos de profecia, muita gente imagina apenas alertas, juízo ou tempos difíceis. Mas hoje a lição nos lembra de uma bênção maravilhosa e muitas vezes esquecida: Deus usa a profecia para consolar, acolher e dar novo ânimo ao Seu povo.",
+            "Desde o começo da Bíblia vemos o cuidado carinhoso do Senhor. Quando Adão e Eva caíram em pecado e ficaram com medo, Deus não virou as costas para eles. Ele foi ao encontro deles, deu a promessa profética de um Salvador em Gênesis 3:15 e cuidou de suas necessidades. Nosso Deus nunca nos abandona na dor.",
+            "Em Isaías 40:1-5, o povo estava aflito e passando por consequências duras. Mesmo assim, Deus mandou o profeta falar com ternura: “Consolem, consolem o Meu povo”. O Senhor não queria apenas entregar uma informação; Ele queria que o Seu povo sentisse o Seu abraço e soubesse que o sofrimento não teria a última palavra.",
+            "E esse mesmo coração amoroso aparece em Mateus 11:28, 29, quando Jesus diz: “Venham a Mim todos os que estão cansados e sobrecarregados, e Eu darei descanso a vocês”. Se você hoje está carregando um peso no coração — seja na família, na saúde ou nas preocupações do dia a dia — saiba que o convite de Jesus é diretamente para você.",
+            "Além disso, como diz 2 Coríntios 1:3, 4, Deus nos consola nas nossas tribulações justamente para que possamos consolar outras pessoas com o mesmo consolo que recebemos dEle. Que a Palavra profética acalme o seu coração hoje e o transforme em um instrumento de paz para quem está ao seu redor."
+          ],
+          tip: "Compartilhe hoje uma palavra de consolo baseada em Isaías 40:1-5 ou Mateus 11:28 com alguém que esteja passando por um momento difícil.",
+          reflection: "Em que área da sua vida você mais precisa ouvir hoje uma palavra de consolo e esperança vinda de Deus?"
+        },
+        {
+          id: 5,
+          shortDay: "Qui",
+          fullDay: "Quinta",
+          date: "24/12/2026",
+          title: "A profecia une a igreja em Cristo",
+          bibleRef: "João 17:20-23; 1 Coríntios 1:10-13",
+          teacher: [
+            "Querida classe, estamos chegando perto do fim da semana com um tema que mexe diretamente com a vida da nossa igreja: a unidade. Em João 17:20-23, pouco antes de ir para a cruz, Jesus fez uma oração emocionante não apenas pelos discípulos que estavam ali, mas por todos nós que creríamos nEle depois.",
+            "E qual foi o maior pedido de Jesus nessa oração? Ele pediu ao Pai: “Que todos sejam um, como Tu, ó Pai, estás em Mim e Eu em Ti”. Pense nisso: a unidade pela qual Jesus orou não é todo mundo pensar igualzinho em gostos ou personalidades, nem uma uniformidade sem vida. É uma união verdadeira de amor, propósito e verdade.",
+            "Na igreja temos pessoas de idades diferentes, histórias diferentes e jeitos diferentes. Naturalmente, se cada um seguir só a própria opinião, surgem divisões — exatamente como aconteceu na igreja de Corinto. Por isso Paulo apelou em 1 Coríntios 1:10-13 para que não houvesse rachaduras entre os irmãos, mas harmonia em Cristo.",
+            "É aqui que a Palavra profética cumpre mais um papel lindo: quando todos olham para a mesma Bíblia e seguem a mesma orientação de Deus pelo Espírito Santo, as barreiras caem. A nossa unidade como igreja se torna um testemunho tão forte que o mundo inteiro percebe que Deus realmente está entre nós.",
+            "Convido você a refletir hoje sobre o seu papel na igreja e na sua família. Será que as suas palavras e atitudes estão construindo pontes ou levantando muros? Que Deus nos ajude a ser pacificadores e a viver a unidade pela qual Jesus orou."
+          ],
+          tip: "Ore por um irmão ou família da sua igreja local hoje e dê um passo concreto de reconciliação, acolhimento ou incentivo.",
+          reflection: "O que você pode fazer nesta semana para promover unidade e paz na sua família e na sua comunidade de fé?"
+        },
+        {
+          id: 6,
+          shortDay: "Sex",
+          fullDay: "Sexta",
+          date: "25/12/2026",
+          title: "Recapitulação e aplicação",
+          bibleRef: "Salmos 140; 2 Timóteo 3:16, 17",
+          teacher: [
+            "Parabéns por ter caminhado conosco até a sexta-feira! No fechamento desta semana, vale a pena parar, respirar fundo e olhar para trás como uma classe reunida, juntando todas as peças que estudamos na Lição 13: “Bênçãos da palavra profética”.",
+            "No sábado, começamos lembrando que a Bíblia é inspirada por Deus e é uma luz segura em meio à escuridão deste mundo. No domingo, vimos que toda a profecia existe para exaltar Jesus Cristo, o nosso Criador e Salvador. Na segunda, entendemos que o verdadeiro dom de profecia nunca substitui a Bíblia, mas sempre nos traz de volta para ela.",
+            "Na terça, descobrimos que a Palavra profética funciona como um detector da verdade divina, nos protegendo de confusões e enganos. Na quarta, fomos abraçados pela verdade de que Deus usa a profecia para consolar e dar esperança ao Seu povo. E na quinta, aprendemos que ela une pessoas diferentes em um só corpo em Cristo.",
+            "Agora, a pergunta mais importante para a nossa preparação para o sábado é prática: o que tudo isso mudou em mim nesta semana? Um bom estudo da Escola Sabatina não termina apenas com respostas certas na revista; ele termina com um coração mais manso, uma fé mais firme e mais vontade de compartilhar o amor de Jesus.",
+            "Separe alguns minutos neste pôr do sol para reler as anotações que você fez ao longo dos sete dias. Leve para a sua classe amanhã pelo menos uma lição que tocou o seu coração. Que a paz de Cristo e a luz da Palavra profética abençoem você e sua família neste sábado!"
+          ],
+          tip: "Releia suas anotações da semana e escolha um aprendizado central para compartilhar na sua classe da Escola Sabatina amanhã.",
+          reflection: "Qual verdade desta lição mais transformou a sua visão sobre o papel da profecia na sua caminhada com Deus?"
+        }
+      ];
+
+      /* ------------------------------------------------------------------
+         CHAVES DE PERSISTÊNCIA (localStorage + Cookie + window.name)
+         ------------------------------------------------------------------ */
+      const STORAGE_KEYS = {
+        theme: "es_theme_v1",
+        completed: "es_completed_days_v1",
+        notes: "es_notes_v1",
+        cookie: "es_state_v1"
+      };
+
+      /* ------------------------------------------------------------------
+         ESTADO DA APLICAÇÃO
+         ------------------------------------------------------------------ */
+      const state = {
+        theme: "light",
+        completedDays: [],
+        notes: {},
+        activeDayId: 0,
+        showingSummary: false
+      };
+
+      let saveTimer = null;
+      let speechSupported = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+      let isSpeaking = false;
+      let isPaused = false;
+
+      /* ------------------------------------------------------------------
+         REFERÊNCIAS DO DOM
+         ------------------------------------------------------------------ */
+      const els = {
+        themeToggleBtn: document.getElementById("themeToggleBtn"),
+        themeIcon: document.getElementById("themeIcon"),
+        themeLabel: document.getElementById("themeLabel"),
+        progressCount: document.getElementById("progressCount"),
+        progressPercent: document.getElementById("progressPercent"),
+        progressBar: document.getElementById("progressBar"),
+        progressFill: document.getElementById("progressFill"),
+        daysGrid: document.getElementById("daysGrid"),
+        lessonCard: document.getElementById("lessonCard"),
+        lessonBadge: document.getElementById("lessonBadge"),
+        lessonTitle: document.getElementById("lessonTitle"),
+        memoryVerseBox: document.getElementById("memoryVerseBox"),
+        memoryVerseText: document.getElementById("memoryVerseText"),
+        memoryVerseRef: document.getElementById("memoryVerseRef"),
+        bibleRefText: document.getElementById("bibleRefText"),
+        listenBtn: document.getElementById("listenBtn"),
+        pauseBtn: document.getElementById("pauseBtn"),
+        resumeBtn: document.getElementById("resumeBtn"),
+        stopBtn: document.getElementById("stopBtn"),
+        speedSelect: document.getElementById("speedSelect"),
+        audioIndicator: document.getElementById("audioIndicator"),
+        audioStatusText: document.getElementById("audioStatusText"),
+        teacherExplanation: document.getElementById("teacherExplanation"),
+        practicalTip: document.getElementById("practicalTip"),
+        reflectionQuestion: document.getElementById("reflectionQuestion"),
+        notesTextarea: document.getElementById("notesTextarea"),
+        saveStatus: document.getElementById("saveStatus"),
+        completeDayBtn: document.getElementById("completeDayBtn"),
+        completionCard: document.getElementById("completionCard"),
+        completionTitle: document.getElementById("completionTitle"),
+        completionSubtitle: document.getElementById("completionSubtitle"),
+        summaryList: document.getElementById("summaryList"),
+        copySummaryBtn: document.getElementById("copySummaryBtn"),
+        copyFeedback: document.getElementById("copyFeedback"),
+        resetWeekBtn: document.getElementById("resetWeekBtn"),
+        resetModal: document.getElementById("resetModal"),
+        cancelResetBtn: document.getElementById("cancelResetBtn"),
+        confirmResetBtn: document.getElementById("confirmResetBtn")
+      };
+
+      /* ------------------------------------------------------------------
+         PERSISTÊNCIA SEGURA (localStorage -> Cookie -> window.name)
+         Resolve perda de dados em celulares e iframes restritos
+         ------------------------------------------------------------------ */
+      function setCookie(name, value, days) {
+        try {
+          const maxAge = days * 24 * 60 * 60;
+          document.cookie = `${name}=${encodeURIComponent(value)}; max-age=${maxAge}; path=/; SameSite=Lax`;
+        } catch (e) {}
+      }
+
+      function getCookie(name) {
+        try {
+          const prefix = `${name}=`;
+          const parts = document.cookie ? document.cookie.split(";") : [];
+          for (let i = 0; i < parts.length; i++) {
+            const c = parts[i].trim();
+            if (c.indexOf(prefix) === 0) {
+              return decodeURIComponent(c.substring(prefix.length));
+            }
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function safeGetStorage(key, fallback) {
+        try {
+          const val = window.localStorage.getItem(key);
+          if (val !== null) return val;
+        } catch (e) {}
+        return fallback;
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (e) {}
+      }
+
+      function persistAll() {
+        const compactState = JSON.stringify({
+          theme: state.theme,
+          completedDays: state.completedDays,
+          notes: state.notes
+        });
+
+        safeSetStorage(STORAGE_KEYS.theme, state.theme);
+        safeSetStorage(STORAGE_KEYS.completed, JSON.stringify(state.completedDays));
+        safeSetStorage(STORAGE_KEYS.notes, JSON.stringify(state.notes));
+
+        // Backup em Cookie (até 1 ano), window.name e hash da URL para iframes/navegadores móveis
+        setCookie(STORAGE_KEYS.cookie, compactState, 365);
+        try {
+          window.name = `ES_BACKUP:${compactState}`;
+        } catch (e) {}
+        try {
+          const encoded = btoa(unescape(encodeURIComponent(compactState)));
+          if (window.location.hash !== `#es=${encoded}`) {
+            window.history.replaceState(null, "", `#es=${encoded}`);
+          }
+        } catch (e) {}
+      }
+
+      function loadState() {
+        let themeVal = safeGetStorage(STORAGE_KEYS.theme, null);
+        let completedRaw = safeGetStorage(STORAGE_KEYS.completed, null);
+        let notesRaw = safeGetStorage(STORAGE_KEYS.notes, null);
+
+        // Fallback via hash da URL se localStorage não tiver retornado dados
+        if (completedRaw === null || notesRaw === null) {
+          try {
+            const hash = window.location.hash || "";
+            if (hash.indexOf("#es=") === 0) {
+              const decoded = decodeURIComponent(escape(atob(hash.slice(4))));
+              const parsed = JSON.parse(decoded);
+              if (themeVal === null && parsed.theme) themeVal = parsed.theme;
+              if (completedRaw === null && Array.isArray(parsed.completedDays)) {
+                completedRaw = JSON.stringify(parsed.completedDays);
+              }
+              if (notesRaw === null && parsed.notes && typeof parsed.notes === "object") {
+                notesRaw = JSON.stringify(parsed.notes);
+              }
+            }
+          } catch (e) {}
+        }
+
+        // Fallback via Cookie se localStorage não tiver retornado dados
+        if (completedRaw === null || notesRaw === null) {
+          const cookieRaw = getCookie(STORAGE_KEYS.cookie);
+          if (cookieRaw) {
+            try {
+              const parsed = JSON.parse(cookieRaw);
+              if (themeVal === null && parsed.theme) themeVal = parsed.theme;
+              if (completedRaw === null && Array.isArray(parsed.completedDays)) {
+                completedRaw = JSON.stringify(parsed.completedDays);
+              }
+              if (notesRaw === null && parsed.notes && typeof parsed.notes === "object") {
+                notesRaw = JSON.stringify(parsed.notes);
+              }
+            } catch (e) {}
+          }
+        }
+
+        // Fallback via window.name se ainda estiver vazio
+        if (completedRaw === null && typeof window.name === "string" && window.name.indexOf("ES_BACKUP:") === 0) {
+          try {
+            const parsed = JSON.parse(window.name.slice("ES_BACKUP:".length));
+            if (themeVal === null && parsed.theme) themeVal = parsed.theme;
+            if (Array.isArray(parsed.completedDays)) {
+              completedRaw = JSON.stringify(parsed.completedDays);
+            }
+            if (parsed.notes && typeof parsed.notes === "object") {
+              notesRaw = JSON.stringify(parsed.notes);
+            }
+          } catch (e) {}
+        }
+
+        state.theme = themeVal === "dark" ? "dark" : "light";
+
+        try {
+          const parsedCompleted = JSON.parse(completedRaw || "[]");
+          state.completedDays = Array.isArray(parsedCompleted)
+            ? parsedCompleted.filter((n) => typeof n === "number" && n >= 0 && n < LESSONS.length)
+            : [];
+        } catch (e) {
+          state.completedDays = [];
+        }
+
+        try {
+          const parsedNotes = JSON.parse(notesRaw || "{}");
+          state.notes = parsedNotes && typeof parsedNotes === "object" ? parsedNotes : {};
+        } catch (e) {
+          state.notes = {};
+        }
+
+        if (state.completedDays.length >= LESSONS.length) {
+          state.showingSummary = true;
+          state.activeDayId = LESSONS.length - 1;
+        } else {
+          const firstUnfinished = LESSONS.findIndex((d) => !state.completedDays.includes(d.id));
+          state.activeDayId = firstUnfinished === -1 ? 0 : firstUnfinished;
+        }
+      }
+
+      function saveState() {
+        persistAll();
+      }
+
+      /* ------------------------------------------------------------------
+         FORMATAÇÃO DE REFERÊNCIAS BÍBLICAS PARA LEITURA EM VOZ ALTA
+         Exemplos:
+           "João 6:3"            -> "João capítulo 6 versículo 3"
+           "Salmos 2:1-5"        -> "Salmos capítulo 2 versículos de 1 a 5"
+           "2 Timóteo 3:16, 17"  -> "Segundo Timóteo capítulo 3 versículos 16 e 17"
+         ------------------------------------------------------------------ */
+      function formatBibleRefsForSpeech(text) {
+        if (!text) return "";
+
+        let out = text;
+
+        // 0) Livros bíblicos numerados (ex: "2 João" -> "Segundo João", "2 Timóteo" -> "Segundo Timóteo")
+        const ordinalMasc = { "1": "Primeiro", "2": "Segundo", "3": "Terceiro" };
+        const ordinalFem = { "1": "Primeira", "2": "Segunda", "3": "Terceira" };
+        const mascBooks = "(?:Samuel|Reis|Crônicas|Cronicas|Coríntios|Corintios|Tessalonicenses|Timóteo|Timoteo|Pedro|João|Joao)";
+        const femBooks = "(?:Macabeus|Epístola)";
+
+        out = out.replace(new RegExp(`\\b([123])\\s+(${mascBooks})\\b`, "gi"), (_, num, book) => {
+          return `${ordinalMasc[num]} ${book}`;
+        });
+        out = out.replace(new RegExp(`\\b([123])\\s+(${femBooks})\\b`, "gi"), (_, num, book) => {
+          return `${ordinalFem[num]} ${book}`;
+        });
+
+        // 1) Intervalo: "capítulo:v1-v2" -> "capítulo X versículos de v1 a v2"
+        out = out.replace(/(\d+)\s*:\s*(\d+)\s*[-–—]\s*(\d+)/g, (_, cap, v1, v2) => {
+          return `capítulo ${cap} versículos de ${v1} a ${v2}`;
+        });
+
+        // 2) Lista com vírgula: "capítulo:v1, v2" -> "capítulo X versículos v1 e v2"
+        out = out.replace(/(\d+)\s*:\s*(\d+)\s*,\s*(\d+)/g, (_, cap, v1, v2) => {
+          return `capítulo ${cap} versículos ${v1} e ${v2}`;
+        });
+
+        // 3) Versículo único: "capítulo:v1" -> "capítulo X versículo v1"
+        out = out.replace(/(\d+)\s*:\s*(\d+)/g, (_, cap, v1) => {
+          return `capítulo ${cap} versículo ${v1}`;
+        });
+
+        return out;
+      }
+
+      /* ------------------------------------------------------------------
+         TEMA CLARO / ESCURO
+         ------------------------------------------------------------------ */
+      function applyTheme(theme) {
+        state.theme = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", state.theme);
+        if (state.theme === "dark") {
+          els.themeIcon.textContent = "☀️";
+          els.themeLabel.textContent = "Modo Claro";
+        } else {
+          els.themeIcon.textContent = "🌙";
+          els.themeLabel.textContent = "Modo Escuro";
+        }
+        persistAll();
+      }
+
+      /* ------------------------------------------------------------------
+         PROGRESSÃO DOS DIAS
+         ------------------------------------------------------------------ */
+      function isDayUnlocked(dayId) {
+        if (dayId === 0) return true;
+        return state.completedDays.includes(dayId - 1) || state.completedDays.includes(dayId);
+      }
+
+      function renderProgressAndGrid() {
+        const total = LESSONS.length;
+        const done = state.completedDays.length;
+        const percent = Math.round((done / total) * 100);
+
+        els.progressCount.textContent = `${done} de ${total} dias concluídos`;
+        els.progressPercent.textContent = `${percent}%`;
+        els.progressFill.style.width = `${percent}%`;
+        els.progressBar.setAttribute("aria-valuenow", String(percent));
+
+        els.daysGrid.innerHTML = "";
+        LESSONS.forEach((lesson) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "day-btn";
+          const unlocked = isDayUnlocked(lesson.id);
+          const completed = state.completedDays.includes(lesson.id);
+          const active = !state.showingSummary && state.activeDayId === lesson.id;
+
+          if (completed) btn.classList.add("completed");
+          if (active) btn.classList.add("active");
+          btn.disabled = !unlocked;
+
+          const statusIcon = completed ? "✅" : unlocked ? "📖" : "🔒";
+          btn.innerHTML = `
+            <span class="day-short">${lesson.shortDay}</span>
+            <span class="day-date">${lesson.date.slice(0, 5)}</span>
+            <span class="day-status" aria-hidden="true">${statusIcon}</span>
+          `;
+
+          btn.setAttribute(
+            "aria-label",
+            `${lesson.fullDay}, ${lesson.date} — ${completed ? "concluído" : unlocked ? "liberado" : "bloqueado"}`
+          );
+
+          btn.addEventListener("click", () => {
+            if (!unlocked) return;
+            stopSpeech();
+            state.showingSummary = false;
+            state.activeDayId = lesson.id;
+            renderView();
+          });
+
+          els.daysGrid.appendChild(btn);
+        });
+      }
+
+      function renderLesson() {
+        const lesson = LESSONS[state.activeDayId];
+        els.lessonBadge.textContent = `${lesson.fullDay} • ${lesson.date}`;
+        els.lessonTitle.textContent = lesson.title;
+
+        // Verso para Memorizar (Sábado)
+        if (lesson.memoryVerse) {
+          els.memoryVerseBox.classList.remove("hidden");
+          els.memoryVerseText.textContent = lesson.memoryVerse.text;
+          els.memoryVerseRef.textContent = lesson.memoryVerse.ref;
+        } else {
+          els.memoryVerseBox.classList.add("hidden");
+        }
+
+        // Referência bíblica
+        els.bibleRefText.textContent = lesson.bibleRef;
+
+        // Explicação do Professor
+        els.teacherExplanation.innerHTML = "";
+        lesson.teacher.forEach((paragraph) => {
+          const p = document.createElement("p");
+          p.textContent = paragraph;
+          els.teacherExplanation.appendChild(p);
+        });
+
+        // Dica Prática e Reflexão
+        els.practicalTip.textContent = lesson.tip;
+        els.reflectionQuestion.textContent = lesson.reflection;
+
+        // Anotações salvas
+        els.notesTextarea.value = state.notes[String(lesson.id)] || "";
+        els.saveStatus.classList.remove("visible");
+
+        // Texto do botão de conclusão
+        const isLast = lesson.id === LESSONS.length - 1;
+        const alreadyDone = state.completedDays.includes(lesson.id);
+        if (isLast) {
+          els.completeDayBtn.textContent = alreadyDone
+            ? "Ver resumo da semana"
+            : "Concluir semana e ver resumo";
+        } else {
+          els.completeDayBtn.textContent = alreadyDone
+            ? `Ir para ${LESSONS[lesson.id + 1].fullDay}`
+            : "Concluir e liberar próximo dia";
+        }
+      }
+
+      function renderCompletion() {
+        els.completionTitle.textContent = "Parabéns!";
+        els.completionSubtitle.textContent =
+          "Você completou todos os 7 dias da lição “Bênçãos da palavra profética” (19/12/2026 a 25/12/2026). Que a luz das Escrituras continue guiando seus passos até a volta de Jesus!";
+        els.copyFeedback.textContent = "";
+
+        els.summaryList.innerHTML = "";
+        LESSONS.forEach((lesson) => {
+          const item = document.createElement("div");
+          item.className = "summary-item";
+          const noteText = (state.notes[String(lesson.id)] || "").trim();
+          item.innerHTML = `
+            <h3>${lesson.fullDay} (${lesson.date}) — ${lesson.title}</h3>
+            <p>${noteText ? noteText : "Sem anotações registradas neste dia."}</p>
+          `;
+          els.summaryList.appendChild(item);
+        });
+      }
+
+      function renderView() {
+        renderProgressAndGrid();
+        if (state.showingSummary) {
+          els.lessonCard.classList.add("hidden");
+          els.completionCard.classList.remove("hidden");
+          renderCompletion();
+        } else {
+          els.completionCard.classList.add("hidden");
+          els.lessonCard.classList.remove("hidden");
+          renderLesson();
+        }
+      }
+
+      /* ------------------------------------------------------------------
+         AÇÕES DO USUÁRIO
+         ------------------------------------------------------------------ */
+      function handleNotesInput() {
+        const key = String(state.activeDayId);
+        state.notes[key] = els.notesTextarea.value;
+        persistAll();
+
+        els.saveStatus.classList.add("visible");
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          els.saveStatus.classList.remove("visible");
+        }, 2000);
+      }
+
+      function handleCompleteDay() {
+        stopSpeech();
+        const currentId = state.activeDayId;
+        if (!state.completedDays.includes(currentId)) {
+          state.completedDays.push(currentId);
+          state.completedDays.sort((a, b) => a - b);
+          saveState();
+        }
+
+        if (currentId < LESSONS.length - 1) {
+          state.activeDayId = currentId + 1;
+          state.showingSummary = false;
+        } else {
+          state.showingSummary = true;
+        }
+        renderView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ------------------------------------------------------------------
+         LEITOR EM VOZ ALTA (Web Speech API pt-BR)
+         ------------------------------------------------------------------ */
+      function updateAudioUI() {
+        els.listenBtn.disabled = isSpeaking && !isPaused;
+        els.pauseBtn.disabled = !isSpeaking || isPaused;
+        els.resumeBtn.disabled = !isPaused;
+        els.stopBtn.disabled = !isSpeaking && !isPaused;
+
+        if (isSpeaking && !isPaused) {
+          els.audioIndicator.classList.remove("hidden");
+          els.audioStatusText.textContent = "Lendo...";
+        } else if (isPaused) {
+          els.audioIndicator.classList.remove("hidden");
+          els.audioStatusText.textContent = "Pausado";
+        } else {
+          els.audioIndicator.classList.add("hidden");
+        }
+      }
+
+      function stopSpeech() {
+        if (speechSupported) {
+          try {
+            window.speechSynthesis.cancel();
+          } catch (e) {}
+        }
+        isSpeaking = false;
+        isPaused = false;
+        updateAudioUI();
+      }
+
+      function startSpeech() {
+        if (!speechSupported) {
+          els.audioIndicator.classList.remove("hidden");
+          els.audioStatusText.textContent = "Áudio não suportado neste navegador";
+          return;
+        }
+        stopSpeech();
+
+        const lesson = LESSONS[state.activeDayId];
+        const teacherCombined = lesson.teacher.join(" ");
+        const parts = [
+          `${lesson.fullDay}, ${lesson.date}.`,
+          `Título: ${lesson.title}.`
+        ];
+        if (lesson.memoryVerse) {
+          parts.push(`Verso para Memorizar, ${lesson.memoryVerse.ref}: ${lesson.memoryVerse.text}`);
+        }
+        parts.push(
+          `Leitura bíblica sugerida: ${lesson.bibleRef}.`,
+          `Explicação do Professor: ${teacherCombined}`,
+          `Dica prática para hoje: ${lesson.tip}`
+        );
+
+        // Converte referências bíblicas (ex: "João 6:3", "2 Timóteo 3:16, 17") apenas para o áudio
+        const textToRead = formatBibleRefsForSpeech(parts.join(" "));
+
+        const utterance = new SpeechSynthesisUtterance(textToRead);
+        utterance.lang = "pt-BR";
+        utterance.rate = parseFloat(els.speedSelect.value) || 1.0;
+
+        const voices = window.speechSynthesis.getVoices();
+        const ptVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("pt-br")) ||
+                        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("pt"));
+        if (ptVoice) utterance.voice = ptVoice;
+
+        utterance.onstart = () => {
+          isSpeaking = true;
+          isPaused = false;
+          updateAudioUI();
+        };
+        utterance.onend = () => {
+          isSpeaking = false;
+          isPaused = false;
+          updateAudioUI();
+        };
+        utterance.onerror = () => {
+          isSpeaking = false;
+          isPaused = false;
+          updateAudioUI();
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      function pauseSpeech() {
+        if (!speechSupported || !isSpeaking || isPaused) return;
+        window.speechSynthesis.pause();
+        isPaused = true;
+        updateAudioUI();
+      }
+
+      function resumeSpeech() {
+        if (!speechSupported || !isPaused) return;
+        window.speechSynthesis.resume();
+        isPaused = false;
+        updateAudioUI();
+      }
+
+      /* ------------------------------------------------------------------
+         COPIAR RESUMO (compatível com iframe)
+         ------------------------------------------------------------------ */
+      function buildCopyText() {
+        const lines = [
+          `Escola Sabatina — Bênçãos da palavra profética`,
+          `Resumo do estudo semanal`,
+          `Período: Sábado, 19/12/2026 a Sexta-feira, 25/12/2026`,
+          ``
+        ];
+        LESSONS.forEach((lesson) => {
+          const noteText = (state.notes[String(lesson.id)] || "").trim();
+          lines.push(`${lesson.fullDay} (${lesson.date}) — ${lesson.title}`);
+          lines.push(`Anotações: ${noteText || "(sem anotações)"}`);
+          lines.push(``);
+        });
+        return lines.join("\n");
+      }
+
+      function handleCopySummary() {
+        const text = buildCopyText();
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          els.copyFeedback.textContent = "✓ Resumo copiado com sucesso!";
+        } catch (e) {
+          els.copyFeedback.textContent = "Não foi possível copiar automaticamente.";
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* ------------------------------------------------------------------
+         EVENTOS E INICIALIZAÇÃO
+         ------------------------------------------------------------------ */
+      function bindEvents() {
+        if (els.themeToggleBtn) {
+          els.themeToggleBtn.addEventListener("click", () => {
+            applyTheme(state.theme === "dark" ? "light" : "dark");
+          });
+        }
+
+        if (els.notesTextarea) {
+          els.notesTextarea.addEventListener("input", handleNotesInput);
+        }
+
+        if (els.completeDayBtn) {
+          els.completeDayBtn.addEventListener("click", handleCompleteDay);
+        }
+
+        if (els.listenBtn) els.listenBtn.addEventListener("click", startSpeech);
+        if (els.pauseBtn) els.pauseBtn.addEventListener("click", pauseSpeech);
+        if (els.resumeBtn) els.resumeBtn.addEventListener("click", resumeSpeech);
+        if (els.stopBtn) els.stopBtn.addEventListener("click", stopSpeech);
+        if (els.speedSelect) {
+          els.speedSelect.addEventListener("change", () => {
+            if (isSpeaking) {
+              stopSpeech();
+              startSpeech();
+            }
+          });
+        }
+
+        if (els.copySummaryBtn) {
+          els.copySummaryBtn.addEventListener("click", handleCopySummary);
+        }
+
+        if (els.resetWeekBtn) {
+          els.resetWeekBtn.addEventListener("click", () => {
+            if (els.resetModal) els.resetModal.classList.remove("hidden");
+          });
+        }
+        if (els.cancelResetBtn) {
+          els.cancelResetBtn.addEventListener("click", () => {
+            if (els.resetModal) els.resetModal.classList.add("hidden");
+          });
+        }
+        if (els.confirmResetBtn) {
+          els.confirmResetBtn.addEventListener("click", () => {
+            stopSpeech();
+            state.completedDays = [];
+            state.notes = {};
+            state.activeDayId = 0;
+            state.showingSummary = false;
+            saveState();
+            if (els.resetModal) els.resetModal.classList.add("hidden");
+            renderView();
+          });
+        }
+
+        window.addEventListener("beforeunload", stopSpeech);
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && els.resetModal && !els.resetModal.classList.contains("hidden")) {
+            els.resetModal.classList.add("hidden");
+          }
+        });
+      }
+
+      function init() {
+        loadState();
+        applyTheme(state.theme);
+        bindEvents();
+        renderView();
+
+        if (speechSupported && typeof window.speechSynthesis.getVoices === "function") {
+          window.speechSynthesis.getVoices();
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
