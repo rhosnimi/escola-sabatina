@@ -852,6 +852,16 @@
       <button type="button" class="btn-primary" id="completeDayBtn">
         Concluir e liberar próximo dia
       </button>
+
+      <!-- Navegação entre semanas (exibida na sexta-feira ou quando houver semana anterior/próxima) -->
+      <div class="week-nav-bar hidden" id="weekNavBar" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        <button type="button" class="btn-secondary hidden" id="prevWeekBtn" style="flex:1; min-width:180px;">
+          ← Semana anterior
+        </button>
+        <button type="button" class="btn-secondary hidden" id="nextWeekBtn" style="flex:1; min-width:180px; border-color: var(--gold); color: var(--navy); font-weight:700;">
+          Próxima semana →
+        </button>
+      </div>
     </article>
 
     <!-- TELA DE PARABÉNS (7 DIAS CONCLUÍDOS) -->
@@ -904,134 +914,245 @@
       "use strict";
 
       /* ------------------------------------------------------------------
-         CONTEÚDO DOS 7 DIAS — "Bênçãos da palavra profética" (4T2026)
-         Período: Sábado, 19/12/2026 a Sexta-feira, 25/12/2026
+         CONTEÚDO DOS 7 DIAS — ESTRUTURA POR SEMANAS (WEEKS)
+         Semana 0: Lição 13 (19/12/2026 a 25/12/2026)
+         Semana 1: Próxima semana (26/12/2026 a 01/01/2027)
          ------------------------------------------------------------------ */
-      const LESSONS = [
+      const WEEKS = [
         {
-          id: 0,
-          shortDay: "Sáb",
-          fullDay: "Sábado",
-          date: "19/12/2026",
+          id: "2026-12-19",
+          label: "Lição 13 • 4º Trimestre de 2026",
+          subtitle: "Bênçãos da palavra profética — 19/12 a 25/12",
+          period: "19/12/2026 a 25/12/2026",
           title: "Bênçãos da palavra profética",
-          memoryVerse: {
-            text: "“Toda a Escritura é inspirada por Deus e útil para o ensino, para a repreensão, para a correção, para a educação na justiça, a fim de que o servo de Deus seja perfeito e perfeitamente habilitado para toda boa obra.”",
-            ref: "2 Timóteo 3:16, 17"
-          },
-          bibleRef: "2 Pedro 1:18, 19; 2 Timóteo 3:16, 17",
-          teacher: [
-            "Querida classe, que alegria começarmos juntos o estudo da Lição 13: “Bênçãos da palavra profética”. Pense por um instante: você confiaria em atravessar uma estrada escura à noite sem farol? Claro que não! Pois é exatamente assim que o apóstolo Pedro descreve a nossa caminhada neste mundo sem a Palavra de Deus.",
-            "Um ponto muito especial desta abertura é lembrar que Deus nunca nos pede uma fé cega. Quando olhamos para a natureza — as estrelas, a perfeição do corpo humano, o ciclo das estações — já vemos marcas claras de um Criador sábio e amoroso. Mas Deus foi ainda além: Ele não quis apenas deixar pistas na natureza; Ele quis falar diretamente conosco por meio dos profetas.",
-            "Pedro esteve com Jesus no monte da transfiguração e ouviu com os próprios ouvidos a voz do Pai vinda do céu. Mesmo tendo vivido uma experiência tão marcante, ele disse algo impressionante em 2 Pedro 1:19: “Temos ainda mais segura a palavra profética”. Isso significa que a Bíblia é um alicerce mais firme do que qualquer emoção ou experiência passageira.",
-            "Nosso verso para memorizar (2 Timóteo 3:16, 17) completa essa ideia de forma prática: toda a Escritura é útil para ensinar o que é certo, mostrar onde precisamos mudar, corrigir o caminho e nos educar na justiça. Ou seja, a profecia não é um assunto complicado só para teólogos; ela é uma ferramenta diária para nos preparar para toda boa obra.",
-            "Nesta semana, vamos descobrir como o dom de profecia aponta para Jesus, reafirma a Bíblia, nos protege do engano, consola o nosso coração e une a igreja. Convido você a abrir o coração em oração antes de cada estudo diário. Quando chegamos à Palavra com humildade, o Espírito Santo ilumina cada linha e transforma o estudo em um encontro real com Deus."
-          ],
-          tip: "Leia 2 Timóteo 3:16, 17 em voz alta hoje e anote em qual área da vida você mais precisa de ensino, correção ou ânimo.",
-          reflection: "Como a confiança na Bíblia como Palavra inspirada muda a forma como você toma decisões no dia a dia?"
+          lessons: [
+            {
+              id: 0,
+              shortDay: "Sáb",
+              fullDay: "Sábado",
+              date: "19/12/2026",
+              title: "Bênçãos da palavra profética",
+              memoryVerse: {
+                text: "“Toda a Escritura é inspirada por Deus e útil para o ensino, para a repreensão, para a correção, para a educação na justiça, a fim de que o servo de Deus seja perfeito e perfeitamente habilitado para toda boa obra.”",
+                ref: "2 Timóteo 3:16, 17"
+              },
+              bibleRef: "2 Pedro 1:18, 19; 2 Timóteo 3:16, 17",
+              teacher: [
+                "Querida classe, que alegria começarmos juntos o estudo da Lição 13: “Bênçãos da palavra profética”. Pense por um instante: você confiaria em atravessar uma estrada escura à noite sem farol? Claro que não! Pois é exatamente assim que o apóstolo Pedro descreve a nossa caminhada neste mundo sem a Palavra de Deus.",
+                "Um ponto muito especial desta abertura é lembrar que Deus nunca nos pede uma fé cega. Quando olhamos para a natureza — as estrelas, a perfeição do corpo humano, o ciclo das estações — já vemos marcas claras de um Criador sábio e amoroso. Mas Deus foi ainda além: Ele não quis apenas deixar pistas na natureza; Ele quis falar diretamente conosco por meio dos profetas.",
+                "Pedro esteve com Jesus no monte da transfiguração e ouviu com os próprios ouvidos a voz do Pai vinda do céu. Mesmo tendo vivido uma experiência tão marcante, ele disse algo impressionante em 2 Pedro 1:19: “Temos ainda mais segura a palavra profética”. Isso significa que a Bíblia é um alicerce mais firme do que qualquer emoção ou experiência passageira.",
+                "Nosso verso para memorizar (2 Timóteo 3:16, 17) completa essa ideia de forma prática: toda a Escritura é útil para ensinar o que é certo, mostrar onde precisamos mudar, corrigir o caminho e nos educar na justiça. Ou seja, a profecia não é um assunto complicado só para teólogos; ela é uma ferramenta diária para nos preparar para toda boa obra.",
+                "Nesta semana, vamos descobrir como o dom de profecia aponta para Jesus, reafirma a Bíblia, nos protege do engano, consola o nosso coração e une a igreja. Convido você a abrir o coração em oração antes de cada estudo diário. Quando chegamos à Palavra com humildade, o Espírito Santo ilumina cada linha e transforma o estudo em um encontro real com Deus."
+              ],
+              tip: "Leia 2 Timóteo 3:16, 17 em voz alta hoje e anote em qual área da vida você mais precisa de ensino, correção ou ânimo.",
+              reflection: "Como a confiança na Bíblia como Palavra inspirada muda a forma como você toma decisões no dia a dia?"
+            },
+            {
+              id: 1,
+              shortDay: "Dom",
+              fullDay: "Domingo",
+              date: "20/12/2026",
+              title: "A profecia exalta Cristo",
+              bibleRef: "1 Coríntios 2:2; Gálatas 6:14; João 1:1-5",
+              teacher: [
+                "Olá, turma! No estudo de hoje, a lição nos leva ao coração de toda a mensagem profética: Jesus Cristo. Às vezes, algumas pessoas pensam que estudar profecia serve apenas para matar a curiosidade sobre o futuro ou entender datas e símbolos difíceis. Mas a Bíblia nos mostra que o grande objetivo de cada profecia é muito maior e mais bonito: exaltar a Cristo.",
+                "O inimigo de Deus sabe o quanto a mensagem profética é poderosa para aproximar as pessoas do Salvador. Por isso, em Apocalipse 12:17, vemos que ele fica irado com a igreja remanescente — justamente o povo que guarda os mandamentos de Deus e tem o testemunho de Jesus, que Apocalipse 19:10 identifica como o espírito de profecia.",
+                "Quando lemos 1 Coríntios 2:2, Paulo nos dá uma aula de foco espiritual. Ele era um homem extremamente culto, mas disse que decidiu não saber nada entre os irmãos senão a Jesus Cristo, e este crucificado. E em Gálatas 6:14 ele reforça: a sua única glória era a cruz de Cristo. Toda a nossa vida cristã e todo o nosso estudo bíblico precisam girar em torno de Jesus.",
+                "Já em João 1:1-5, aprendemos que Jesus é o Verbo eterno — Aquele que já existia antes de todas as coisas, criou o universo e é a verdadeira luz que brilha nas trevas. Imagine que maravilha: o mesmo Jesus que desenhou as galáxias foi quem enviou as mensagens pelos profetas e também foi quem deu a vida na cruz por cada um de nós.",
+                "Por isso, sempre que você abrir uma profecia na Bíblia, não procure primeiro por mistérios ou curiosidades. Procure por Jesus! Ele é o fio dourado que costura todo o Antigo e o Novo Testamento. Quando nosso coração se abre para Ele, a profecia deixa de ser apenas informação na mente e vira esperança viva na alma."
+              ],
+              tip: "Ao estudar qualquer profecia bíblica nesta semana, pergunte primeiro: “O que esse texto revela sobre o caráter e a obra de Jesus?”",
+              reflection: "De que maneira saber que o Criador do Universo é o mesmo que morreu por nós fortalece sua esperança hoje?"
+            },
+            {
+              id: 2,
+              shortDay: "Seg",
+              fullDay: "Segunda",
+              date: "21/12/2026",
+              title: "A profecia reafirma a Bíblia",
+              bibleRef: "2 Pedro 1:21; 2 Timóteo 3:16, 17; Lucas 24:27",
+              teacher: [
+                "Bom dia, classe! Hoje vamos conversar sobre um teste infalível para reconhecer se uma mensagem vem realmente de Deus: o verdadeiro dom de profecia sempre reafirma e exalta a Bíblia. Ele nunca tenta substituir as Escrituras nem se colocar acima delas; pelo contrário, funciona como uma seta que sempre aponta de volta para a Palavra.",
+                "Em 2 Pedro 1:21, a Bíblia explica como ela mesma nasceu: nenhum profeta escreveu apenas o que achava ou inventou ideias por vontade própria. Homens e mulheres falaram da parte de Deus, movidos pelo Espírito Santo. É por isso que, mesmo sendo escrita ao longo de séculos por pessoas diferentes, a Bíblia tem uma unidade perfeita.",
+                "Hoje nós temos uma bênção enorme: podemos carregar a Bíblia inteira no celular ou tê-la na cabeceira da cama. Mas nem sempre foi assim. Nos dias de Jesus, apenas rolos do Antigo Testamento existiam, e muita gente comum dependia de ouvir a leitura nas sinagogas. Valorize o acesso que você tem hoje à Palavra de Deus!",
+                "Veja o exemplo maravilhoso de Lucas 24:27, no caminho de Emaús. Dois discípulos estavam tristes e desanimados depois da cruz. Jesus se aproximou deles e, antes mesmo de revelar Seu rosto, abriu as Escrituras — começando por Moisés e todos os profetas — para explicar o que estava escrito sobre Ele. Foi a Palavra que devolveu o ânimo e fez o coração deles arder de novo.",
+                "Que lição preciosa para nós! Se o próprio Jesus, que é a Palavra viva, usou a Bíblia escrita para fortalecer os discípulos, quanto mais nós precisamos dela todos os dias. O verdadeiro dom de profecia nunca nos afasta da Bíblia; ele nos faz amá-la ainda mais e viver segundo seus ensinamentos."
+              ],
+              tip: "Reserve 15 minutos sem distrações para ler Lucas 24:13-32 e observe como Jesus usou as Escrituras para aquecer o coração dos discípulos.",
+              reflection: "Por que Jesus primeiro direcionou os discípulos às Escrituras antes de se revelar pessoalmente?"
+            },
+            {
+              id: 3,
+              shortDay: "Ter",
+              fullDay: "Terça",
+              date: "22/12/2026",
+              title: "A profecia é o detector da verdade divina",
+              bibleRef: "2 Timóteo 4:1-5; Mateus 4:4; João 8:32",
+              teacher: [
+                "Queridos alunos, parem para pensar em quantas igrejas, opiniões e vídeos religiosos existem hoje no mundo. Um diz uma coisa, outro ensina o oposto — e todos costumam dizer que estão certos! No meio de tanta confusão, como saber onde está a verdade? É aí que a Palavra profética age como um verdadeiro detector da verdade divina.",
+                "Desde o jardim do Éden, a estratégia favorita do inimigo sempre foi misturar um pouco de verdade com uma pitada de erro para confundir a mente humana. Ele tentou fazer isso até com Jesus no deserto. Mas qual foi a arma que Jesus usou em Mateus 4:4? Ele não discutiu nem entrou em debate longo; Ele simplesmente respondeu: “Está escrito!”.",
+                "Em 2 Timóteo 4:1-5, Paulo já avisava que chegaria um tempo em que muitas pessoas não iriam querer ouvir a verdade da Palavra. Em vez disso, procurariam professores que dissessem apenas o que elas gostam de ouvir, agradando aos seus desejos. Paulo deixou um conselho sério: pregue a Palavra, esteja preparado e permaneça firme na verdade.",
+                "Para quem ama a verdade de coração sincero, Jesus fez uma promessa linda em João 8:32: “Conhecereis a verdade, e a verdade vos libertará”. A Palavra profética separa com clareza a luz das trevas, ajudando-nos a enxergar ensinos bíblicos fundamentais — como o sábado do Senhor e a verdade sobre o estado dos mortos — sem cair em enganos.",
+                "Por isso, classe, nunca tenham preguiça de conferir na Bíblia tudo o que ouvem. Estudar a lição e ler as Escrituras com oração é a melhor proteção espiritual que podemos ter nos dias de hoje."
+              ],
+              tip: "Diante de qualquer ensinamento ou dúvida espiritual nesta semana, confira sempre no texto bíblico completo e no contexto em que foi escrito.",
+              reflection: "Qual princípio bíblico tem sido mais importante para você manter os pés firmes diante das confusões deste tempo?"
+            },
+            {
+              id: 4,
+              shortDay: "Qua",
+              fullDay: "Quarta",
+              date: "23/12/2026",
+              title: "A profecia consola o povo de Deus",
+              bibleRef: "Mateus 11:28, 29; Isaías 40:1-5; 2 Coríntios 1:3, 4",
+              teacher: [
+                "Que bom estarmos juntos em mais um dia de estudo! Às vezes, quando falamos de profecia, muita gente imagina apenas alertas, juízo ou tempos difíceis. Mas hoje a lição nos lembra de uma bênção maravilhosa e muitas vezes esquecida: Deus usa a profecia para consolar, acolher e dar novo ânimo ao Seu povo.",
+                "Desde o começo da Bíblia vemos o cuidado carinhoso do Senhor. Quando Adão e Eva caíram em pecado e ficaram com medo, Deus não virou as costas para eles. Ele foi ao encontro deles, deu a promessa profética de um Salvador em Gênesis 3:15 e cuidou de suas necessidades. Nosso Deus nunca nos abandona na dor.",
+                "Em Isaías 40:1-5, o povo estava aflito e passando por consequências duras. Mesmo assim, Deus mandou o profeta falar com ternura: “Consolem, consolem o Meu povo”. O Senhor não queria apenas entregar uma informação; Ele queria que o Seu povo sentisse o Seu abraço e soubesse que o sofrimento não teria a última palavra.",
+                "E esse mesmo coração amoroso aparece em Mateus 11:28, 29, quando Jesus diz: “Venham a Mim todos os que estão cansados e sobrecarregados, e Eu darei descanso a vocês”. Se você hoje está carregando um peso no coração — seja na família, na saúde ou nas preocupações do dia a dia — saiba que o convite de Jesus é diretamente para você.",
+                "Além disso, como diz 2 Coríntios 1:3, 4, Deus nos consola nas nossas tribulações justamente para que possamos consolar outras pessoas com o mesmo consolo que recebemos dEle. Que a Palavra profética acalme o seu coração hoje e o transforme em um instrumento de paz para quem está ao seu redor."
+              ],
+              tip: "Compartilhe hoje uma palavra de consolo baseada em Isaías 40:1-5 ou Mateus 11:28 com alguém que esteja passando por um momento difícil.",
+              reflection: "Em que área da sua vida você mais precisa ouvir hoje uma palavra de consolo e esperança vinda de Deus?"
+            },
+            {
+              id: 5,
+              shortDay: "Qui",
+              fullDay: "Quinta",
+              date: "24/12/2026",
+              title: "A profecia une a igreja em Cristo",
+              bibleRef: "João 17:20-23; 1 Coríntios 1:10-13",
+              teacher: [
+                "Querida classe, estamos chegando perto do fim da semana com um tema que mexe diretamente com a vida da nossa igreja: a unidade. Em João 17:20-23, pouco antes de ir para a cruz, Jesus fez uma oração emocionante não apenas pelos discípulos que estavam ali, mas por todos nós que creríamos nEle depois.",
+                "E qual foi o maior pedido de Jesus nessa oração? Ele pediu ao Pai: “Que todos sejam um, como Tu, ó Pai, estás em Mim e Eu em Ti”. Pense nisso: a unidade pela qual Jesus orou não é todo mundo pensar igualzinho em gostos ou personalidades, nem uma uniformidade sem vida. É uma união verdadeira de amor, propósito e verdade.",
+                "Na igreja temos pessoas de idades diferentes, histórias diferentes e jeitos diferentes. Naturalmente, se cada um seguir só a própria opinião, surgem divisões — exatamente como aconteceu na igreja de Corinto. Por isso Paulo apelou em 1 Coríntios 1:10-13 para que não houvesse rachaduras entre os irmãos, mas harmonia em Cristo.",
+                "É aqui que a Palavra profética cumpre mais um papel lindo: quando todos olham para a mesma Bíblia e seguem a mesma orientação de Deus pelo Espírito Santo, as barreiras caem. A nossa unidade como igreja se torna um testemunho tão forte que o mundo inteiro percebe que Deus realmente está entre nós.",
+                "Convido você a refletir hoje sobre o seu papel na igreja e na sua família. Será que as suas palavras e atitudes estão construindo pontes ou levantando muros? Que Deus nos ajude a ser pacificadores e a viver a unidade pela qual Jesus orou."
+              ],
+              tip: "Ore por um irmão ou família da sua igreja local hoje e dê um passo concreto de reconciliação, acolhimento ou incentivo.",
+              reflection: "O que você pode fazer nesta semana para promover unidade e paz na sua família e na sua comunidade de fé?"
+            },
+            {
+              id: 6,
+              shortDay: "Sex",
+              fullDay: "Sexta",
+              date: "25/12/2026",
+              title: "Recapitulação e aplicação",
+              bibleRef: "Salmos 140; 2 Timóteo 3:16, 17",
+              teacher: [
+                "Parabéns por ter caminhado conosco até a sexta-feira! No fechamento desta semana, vale a pena parar, respirar fundo e olhar para trás como uma classe reunida, juntando todas as peças que estudamos na Lição 13: “Bênçãos da palavra profética”.",
+                "No sábado, começamos lembrando que a Bíblia é inspirada por Deus e é uma luz segura em meio à escuridão deste mundo. No domingo, vimos que toda a profecia existe para exaltar Jesus Cristo, o nosso Criador e Salvador. Na segunda, entendemos que o verdadeiro dom de profecia nunca substitui a Bíblia, mas sempre nos traz de volta para ela.",
+                "Na terça, descobrimos que a Palavra profética funciona como um detector da verdade divina, nos protegendo de confusões e enganos. Na quarta, fomos abraçados pela verdade de que Deus usa a profecia para consolar e dar esperança ao Seu povo. E na quinta, aprendemos que ela une pessoas diferentes em um só corpo em Cristo.",
+                "Agora, a pergunta mais importante para a nossa preparação para o sábado é prática: o que tudo isso mudou em mim nesta semana? Um bom estudo da Escola Sabatina não termina apenas com respostas certas na revista; ele termina com um coração mais manso, uma fé mais firme e mais vontade de compartilhar o amor de Jesus.",
+                "Separe alguns minutos neste pôr do sol para reler as anotações que você fez ao longo dos sete dias. Leve para a sua classe amanhã pelo menos uma lição que tocou o seu coração. Que a paz de Cristo e a luz da Palavra profética abençoem você e sua família neste sábado!"
+              ],
+              tip: "Releia suas anotações da semana e escolha um aprendizado central para compartilhar na sua classe da Escola Sabatina amanhã.",
+              reflection: "Qual verdade desta lição mais transformou a sua visão sobre o papel da profecia na sua caminhada com Deus?"
+            }
+          ]
         },
         {
-          id: 1,
-          shortDay: "Dom",
-          fullDay: "Domingo",
-          date: "20/12/2026",
-          title: "A profecia exalta Cristo",
-          bibleRef: "1 Coríntios 2:2; Gálatas 6:14; João 1:1-5",
-          teacher: [
-            "Olá, turma! No estudo de hoje, a lição nos leva ao coração de toda a mensagem profética: Jesus Cristo. Às vezes, algumas pessoas pensam que estudar profecia serve apenas para matar a curiosidade sobre o futuro ou entender datas e símbolos difíceis. Mas a Bíblia nos mostra que o grande objetivo de cada profecia é muito maior e mais bonito: exaltar a Cristo.",
-            "O inimigo de Deus sabe o quanto a mensagem profética é poderosa para aproximar as pessoas do Salvador. Por isso, em Apocalipse 12:17, vemos que ele fica irado com a igreja remanescente — justamente o povo que guarda os mandamentos de Deus e tem o testemunho de Jesus, que Apocalipse 19:10 identifica como o espírito de profecia.",
-            "Quando lemos 1 Coríntios 2:2, Paulo nos dá uma aula de foco espiritual. Ele era um homem extremamente culto, mas disse que decidiu não saber nada entre os irmãos senão a Jesus Cristo, e este crucificado. E em Gálatas 6:14 ele reforça: a sua única glória era a cruz de Cristo. Toda a nossa vida cristã e todo o nosso estudo bíblico precisam girar em torno de Jesus.",
-            "Já em João 1:1-5, aprendemos que Jesus é o Verbo eterno — Aquele que já existia antes de todas as coisas, criou o universo e é a verdadeira luz que brilha nas trevas. Imagine que maravilha: o mesmo Jesus que desenhou as galáxias foi quem enviou as mensagens pelos profetas e também foi quem deu a vida na cruz por cada um de nós.",
-            "Por isso, sempre que você abrir uma profecia na Bíblia, não procure primeiro por mistérios ou curiosidades. Procure por Jesus! Ele é o fio dourado que costura todo o Antigo e o Novo Testamento. Quando nosso coração se abre para Ele, a profecia deixa de ser apenas informação na mente e vira esperança viva na alma."
-          ],
-          tip: "Ao estudar qualquer profecia bíblica nesta semana, pergunte primeiro: “O que esse texto revela sobre o caráter e a obra de Jesus?”",
-          reflection: "De que maneira saber que o Criador do Universo é o mesmo que morreu por nós fortalece sua esperança hoje?"
-        },
-        {
-          id: 2,
-          shortDay: "Seg",
-          fullDay: "Segunda",
-          date: "21/12/2026",
-          title: "A profecia reafirma a Bíblia",
-          bibleRef: "2 Pedro 1:21; 2 Timóteo 3:16, 17; Lucas 24:27",
-          teacher: [
-            "Bom dia, classe! Hoje vamos conversar sobre um teste infalível para reconhecer se uma mensagem vem realmente de Deus: o verdadeiro dom de profecia sempre reafirma e exalta a Bíblia. Ele nunca tenta substituir as Escrituras nem se colocar acima delas; pelo contrário, funciona como uma seta que sempre aponta de volta para a Palavra.",
-            "Em 2 Pedro 1:21, a Bíblia explica como ela mesma nasceu: nenhum profeta escreveu apenas o que achava ou inventou ideias por vontade própria. Homens e mulheres falaram da parte de Deus, movidos pelo Espírito Santo. É por isso que, mesmo sendo escrita ao longo de séculos por pessoas diferentes, a Bíblia tem uma unidade perfeita.",
-            "Hoje nós temos uma bênção enorme: podemos carregar a Bíblia inteira no celular ou tê-la na cabeceira da cama. Mas nem sempre foi assim. Nos dias de Jesus, apenas rolos do Antigo Testamento existiam, e muita gente comum dependia de ouvir a leitura nas sinagogas. Valorize o acesso que você tem hoje à Palavra de Deus!",
-            "Veja o exemplo maravilhoso de Lucas 24:27, no caminho de Emaús. Dois discípulos estavam tristes e desanimados depois da cruz. Jesus se aproximou deles e, antes mesmo de revelar Seu rosto, abriu as Escrituras — começando por Moisés e todos os profetas — para explicar o que estava escrito sobre Ele. Foi a Palavra que devolveu o ânimo e fez o coração deles arder de novo.",
-            "Que lição preciosa para nós! Se o próprio Jesus, que é a Palavra viva, usou a Bíblia escrita para fortalecer os discípulos, quanto mais nós precisamos dela todos os dias. O verdadeiro dom de profecia nunca nos afasta da Bíblia; ele nos faz amá-la ainda mais e viver segundo seus ensinamentos."
-          ],
-          tip: "Reserve 15 minutos sem distrações para ler Lucas 24:13-32 e observe como Jesus usou as Escrituras para aquecer o coração dos discípulos.",
-          reflection: "Por que Jesus primeiro direcionou os discípulos às Escrituras antes de se revelar pessoalmente?"
-        },
-        {
-          id: 3,
-          shortDay: "Ter",
-          fullDay: "Terça",
-          date: "22/12/2026",
-          title: "A profecia é o detector da verdade divina",
-          bibleRef: "2 Timóteo 4:1-5; Mateus 4:4; João 8:32",
-          teacher: [
-            "Queridos alunos, parem para pensar em quantas igrejas, opiniões e vídeos religiosos existem hoje no mundo. Um diz uma coisa, outro ensina o oposto — e todos costumam dizer que estão certos! No meio de tanta confusão, como saber onde está a verdade? É aí que a Palavra profética age como um verdadeiro detector da verdade divina.",
-            "Desde o jardim do Éden, a estratégia favorita do inimigo sempre foi misturar um pouco de verdade com uma pitada de erro para confundir a mente humana. Ele tentou fazer isso até com Jesus no deserto. Mas qual foi a arma que Jesus usou em Mateus 4:4? Ele não discutiu nem entrou em debate longo; Ele simplesmente respondeu: “Está escrito!”.",
-            "Em 2 Timóteo 4:1-5, Paulo já avisava que chegaria um tempo em que muitas pessoas não iriam querer ouvir a verdade da Palavra. Em vez disso, procurariam professores que dissessem apenas o que elas gostam de ouvir, agradando aos seus desejos. Paulo deixou um conselho sério: pregue a Palavra, esteja preparado e permaneça firme na verdade.",
-            "Para quem ama a verdade de coração sincero, Jesus fez uma promessa linda em João 8:32: “Conhecereis a verdade, e a verdade vos libertará”. A Palavra profética separa com clareza a luz das trevas, ajudando-nos a enxergar ensinos bíblicos fundamentais — como o sábado do Senhor e a verdade sobre o estado dos mortos — sem cair em enganos.",
-            "Por isso, classe, nunca tenham preguiça de conferir na Bíblia tudo o que ouvem. Estudar a lição e ler as Escrituras com oração é a melhor proteção espiritual que podemos ter nos dias de hoje."
-          ],
-          tip: "Diante de qualquer ensinamento ou dúvida espiritual nesta semana, confira sempre no texto bíblico completo e no contexto em que foi escrito.",
-          reflection: "Qual princípio bíblico tem sido mais importante para você manter os pés firmes diante das confusões deste tempo?"
-        },
-        {
-          id: 4,
-          shortDay: "Qua",
-          fullDay: "Quarta",
-          date: "23/12/2026",
-          title: "A profecia consola o povo de Deus",
-          bibleRef: "Mateus 11:28, 29; Isaías 40:1-5; 2 Coríntios 1:3, 4",
-          teacher: [
-            "Que bom estarmos juntos em mais um dia de estudo! Às vezes, quando falamos de profecia, muita gente imagina apenas alertas, juízo ou tempos difíceis. Mas hoje a lição nos lembra de uma bênção maravilhosa e muitas vezes esquecida: Deus usa a profecia para consolar, acolher e dar novo ânimo ao Seu povo.",
-            "Desde o começo da Bíblia vemos o cuidado carinhoso do Senhor. Quando Adão e Eva caíram em pecado e ficaram com medo, Deus não virou as costas para eles. Ele foi ao encontro deles, deu a promessa profética de um Salvador em Gênesis 3:15 e cuidou de suas necessidades. Nosso Deus nunca nos abandona na dor.",
-            "Em Isaías 40:1-5, o povo estava aflito e passando por consequências duras. Mesmo assim, Deus mandou o profeta falar com ternura: “Consolem, consolem o Meu povo”. O Senhor não queria apenas entregar uma informação; Ele queria que o Seu povo sentisse o Seu abraço e soubesse que o sofrimento não teria a última palavra.",
-            "E esse mesmo coração amoroso aparece em Mateus 11:28, 29, quando Jesus diz: “Venham a Mim todos os que estão cansados e sobrecarregados, e Eu darei descanso a vocês”. Se você hoje está carregando um peso no coração — seja na família, na saúde ou nas preocupações do dia a dia — saiba que o convite de Jesus é diretamente para você.",
-            "Além disso, como diz 2 Coríntios 1:3, 4, Deus nos consola nas nossas tribulações justamente para que possamos consolar outras pessoas com o mesmo consolo que recebemos dEle. Que a Palavra profética acalme o seu coração hoje e o transforme em um instrumento de paz para quem está ao seu redor."
-          ],
-          tip: "Compartilhe hoje uma palavra de consolo baseada em Isaías 40:1-5 ou Mateus 11:28 com alguém que esteja passando por um momento difícil.",
-          reflection: "Em que área da sua vida você mais precisa ouvir hoje uma palavra de consolo e esperança vinda de Deus?"
-        },
-        {
-          id: 5,
-          shortDay: "Qui",
-          fullDay: "Quinta",
-          date: "24/12/2026",
-          title: "A profecia une a igreja em Cristo",
-          bibleRef: "João 17:20-23; 1 Coríntios 1:10-13",
-          teacher: [
-            "Querida classe, estamos chegando perto do fim da semana com um tema que mexe diretamente com a vida da nossa igreja: a unidade. Em João 17:20-23, pouco antes de ir para a cruz, Jesus fez uma oração emocionante não apenas pelos discípulos que estavam ali, mas por todos nós que creríamos nEle depois.",
-            "E qual foi o maior pedido de Jesus nessa oração? Ele pediu ao Pai: “Que todos sejam um, como Tu, ó Pai, estás em Mim e Eu em Ti”. Pense nisso: a unidade pela qual Jesus orou não é todo mundo pensar igualzinho em gostos ou personalidades, nem uma uniformidade sem vida. É uma união verdadeira de amor, propósito e verdade.",
-            "Na igreja temos pessoas de idades diferentes, histórias diferentes e jeitos diferentes. Naturalmente, se cada um seguir só a própria opinião, surgem divisões — exatamente como aconteceu na igreja de Corinto. Por isso Paulo apelou em 1 Coríntios 1:10-13 para que não houvesse rachaduras entre os irmãos, mas harmonia em Cristo.",
-            "É aqui que a Palavra profética cumpre mais um papel lindo: quando todos olham para a mesma Bíblia e seguem a mesma orientação de Deus pelo Espírito Santo, as barreiras caem. A nossa unidade como igreja se torna um testemunho tão forte que o mundo inteiro percebe que Deus realmente está entre nós.",
-            "Convido você a refletir hoje sobre o seu papel na igreja e na sua família. Será que as suas palavras e atitudes estão construindo pontes ou levantando muros? Que Deus nos ajude a ser pacificadores e a viver a unidade pela qual Jesus orou."
-          ],
-          tip: "Ore por um irmão ou família da sua igreja local hoje e dê um passo concreto de reconciliação, acolhimento ou incentivo.",
-          reflection: "O que você pode fazer nesta semana para promover unidade e paz na sua família e na sua comunidade de fé?"
-        },
-        {
-          id: 6,
-          shortDay: "Sex",
-          fullDay: "Sexta",
-          date: "25/12/2026",
-          title: "Recapitulação e aplicação",
-          bibleRef: "Salmos 140; 2 Timóteo 3:16, 17",
-          teacher: [
-            "Parabéns por ter caminhado conosco até a sexta-feira! No fechamento desta semana, vale a pena parar, respirar fundo e olhar para trás como uma classe reunida, juntando todas as peças que estudamos na Lição 13: “Bênçãos da palavra profética”.",
-            "No sábado, começamos lembrando que a Bíblia é inspirada por Deus e é uma luz segura em meio à escuridão deste mundo. No domingo, vimos que toda a profecia existe para exaltar Jesus Cristo, o nosso Criador e Salvador. Na segunda, entendemos que o verdadeiro dom de profecia nunca substitui a Bíblia, mas sempre nos traz de volta para ela.",
-            "Na terça, descobrimos que a Palavra profética funciona como um detector da verdade divina, nos protegendo de confusões e enganos. Na quarta, fomos abraçados pela verdade de que Deus usa a profecia para consolar e dar esperança ao Seu povo. E na quinta, aprendemos que ela une pessoas diferentes em um só corpo em Cristo.",
-            "Agora, a pergunta mais importante para a nossa preparação para o sábado é prática: o que tudo isso mudou em mim nesta semana? Um bom estudo da Escola Sabatina não termina apenas com respostas certas na revista; ele termina com um coração mais manso, uma fé mais firme e mais vontade de compartilhar o amor de Jesus.",
-            "Separe alguns minutos neste pôr do sol para reler as anotações que você fez ao longo dos sete dias. Leve para a sua classe amanhã pelo menos uma lição que tocou o seu coração. Que a paz de Cristo e a luz da Palavra profética abençoem você e sua família neste sábado!"
-          ],
-          tip: "Releia suas anotações da semana e escolha um aprendizado central para compartilhar na sua classe da Escola Sabatina amanhã.",
-          reflection: "Qual verdade desta lição mais transformou a sua visão sobre o papel da profecia na sua caminhada com Deus?"
+          id: "2026-12-26",
+          label: "Lição 1 • 1º Trimestre de 2027",
+          subtitle: "Próxima semana — 26/12 a 01/01",
+          period: "26/12/2026 a 01/01/2027",
+          title: "Próxima semana (aguardando atualização)",
+          lessons: [
+            {
+              id: 0,
+              shortDay: "Sáb",
+              fullDay: "Sábado",
+              date: "26/12/2026",
+              title: "Abertura da próxima lição",
+              memoryVerse: {
+                text: "“A lição da próxima semana é liberada entre quinta e sexta-feira. Assim que estiver disponível, basta atualizar o texto desta semana no arquivo index.html.”",
+                ref: "Escola Sabatina • 26/12/2026 a 01/01/2027"
+              },
+              bibleRef: "Salmos 119:105",
+              teacher: [
+                "Esta é a área reservada para a lição da próxima semana (26/12/2026 a 01/01/2027).",
+                "Você já pode fazer suas anotações preparatórias para o novo trimestre ou clicar em “Semana anterior” para voltar à Lição 13."
+              ],
+              tip: "Quando o resumo da nova semana for publicado (entre quinta e sexta), me avise aqui no chat que eu já gero o código atualizado com os 7 dias completos.",
+              reflection: "O que você deseja aprender com Deus na próxima semana de estudo?"
+            },
+            {
+              id: 1,
+              shortDay: "Dom",
+              fullDay: "Domingo",
+              date: "27/12/2026",
+              title: "Estudo de Domingo",
+              bibleRef: "A definir na publicação da lição",
+              teacher: ["Conteúdo da semana de 26/12 a 01/01 pronto para ser preenchido assim que a nova lição for liberada."],
+              tip: "Separe um momento de oração antes do estudo bíblico diário.",
+              reflection: "Qual é a sua oração para este novo dia?"
+            },
+            {
+              id: 2,
+              shortDay: "Seg",
+              fullDay: "Segunda",
+              date: "28/12/2026",
+              title: "Estudo de Segunda",
+              bibleRef: "A definir na publicação da lição",
+              teacher: ["Conteúdo da semana de 26/12 a 01/01 pronto para ser preenchido assim que a nova lição for liberada."],
+              tip: "Leia um capítulo da Bíblia e anote um verso que chamou sua atenção.",
+              reflection: "Que ensino bíblico falou ao seu coração hoje?"
+            },
+            {
+              id: 3,
+              shortDay: "Ter",
+              fullDay: "Terça",
+              date: "29/12/2026",
+              title: "Estudo de Terça",
+              bibleRef: "A definir na publicação da lição",
+              teacher: ["Conteúdo da semana de 26/12 a 01/01 pronto para ser preenchido assim que a nova lição for liberada."],
+              tip: "Compartilhe um versículo de encorajamento com alguém.",
+              reflection: "Como você pode demonstrar amor cristão hoje?"
+            },
+            {
+              id: 4,
+              shortDay: "Qua",
+              fullDay: "Quarta",
+              date: "30/12/2026",
+              title: "Estudo de Quarta",
+              bibleRef: "A definir na publicação da lição",
+              teacher: ["Conteúdo da semana de 26/12 a 01/01 pronto para ser preenchido assim que a nova lição for liberada."],
+              tip: "Reserve alguns minutos para agradecer pelas bênçãos do ano.",
+              reflection: "Pelo que você é mais grato hoje?"
+            },
+            {
+              id: 5,
+              shortDay: "Qui",
+              fullDay: "Quinta",
+              date: "31/12/2026",
+              title: "Estudo de Quinta",
+              bibleRef: "A definir na publicação da lição",
+              teacher: ["Conteúdo da semana de 26/12 a 01/01 pronto para ser preenchido assim que a nova lição for liberada."],
+              tip: "Entregue o próximo ano em oração nas mãos de Deus.",
+              reflection: "Qual propósito espiritual você quer levar para 2027?"
+            },
+            {
+              id: 6,
+              shortDay: "Sex",
+              fullDay: "Sexta",
+              date: "01/01/2027",
+              title: "Recapitulação e preparação para o sábado",
+              bibleRef: "A definir na publicação da lição",
+              teacher: ["Releia suas anotações e prepare-se para participar da classe da Escola Sabatina."],
+              tip: "Compartilhe um aprendizado da semana com sua família ou classe.",
+              reflection: "Qual foi a principal lição que você levou desta semana?"
+            }
+          ]
         }
       ];
+
+      function getCurrentWeek() {
+        return WEEKS[state.activeWeekIdx] || WEEKS[0];
+      }
+
+      function getLessons() {
+        return getCurrentWeek().lessons;
+      }
 
       /* ------------------------------------------------------------------
          CHAVES DE PERSISTÊNCIA (localStorage + Cookie + window.name)
@@ -1048,6 +1169,7 @@
          ------------------------------------------------------------------ */
       const state = {
         theme: "light",
+        activeWeekIdx: 0,
         completedDays: [],
         notes: {},
         activeDayId: 0,
@@ -1091,6 +1213,9 @@
         notesTextarea: document.getElementById("notesTextarea"),
         saveStatus: document.getElementById("saveStatus"),
         completeDayBtn: document.getElementById("completeDayBtn"),
+        weekNavBar: document.getElementById("weekNavBar"),
+        prevWeekBtn: document.getElementById("prevWeekBtn"),
+        nextWeekBtn: document.getElementById("nextWeekBtn"),
         completionCard: document.getElementById("completionCard"),
         completionTitle: document.getElementById("completionTitle"),
         completionSubtitle: document.getElementById("completionSubtitle"),
@@ -1105,7 +1230,6 @@
 
       /* ------------------------------------------------------------------
          PERSISTÊNCIA SEGURA (localStorage -> Cookie -> window.name)
-         Resolve perda de dados em celulares e iframes restritos
          ------------------------------------------------------------------ */
       function setCookie(name, value, days) {
         try {
@@ -1153,7 +1277,6 @@
         safeSetStorage(STORAGE_KEYS.completed, JSON.stringify(state.completedDays));
         safeSetStorage(STORAGE_KEYS.notes, JSON.stringify(state.notes));
 
-        // Backup em Cookie (até 1 ano), window.name e hash da URL para iframes/navegadores móveis
         setCookie(STORAGE_KEYS.cookie, compactState, 365);
         try {
           window.name = `ES_BACKUP:${compactState}`;
@@ -1167,11 +1290,11 @@
       }
 
       function loadState() {
+        const LESSONS = getLessons();
         let themeVal = safeGetStorage(STORAGE_KEYS.theme, null);
         let completedRaw = safeGetStorage(STORAGE_KEYS.completed, null);
         let notesRaw = safeGetStorage(STORAGE_KEYS.notes, null);
 
-        // Fallback via hash da URL se localStorage não tiver retornado dados
         if (completedRaw === null || notesRaw === null) {
           try {
             const hash = window.location.hash || "";
@@ -1189,7 +1312,6 @@
           } catch (e) {}
         }
 
-        // Fallback via Cookie se localStorage não tiver retornado dados
         if (completedRaw === null || notesRaw === null) {
           const cookieRaw = getCookie(STORAGE_KEYS.cookie);
           if (cookieRaw) {
@@ -1206,7 +1328,6 @@
           }
         }
 
-        // Fallback via window.name se ainda estiver vazio
         if (completedRaw === null && typeof window.name === "string" && window.name.indexOf("ES_BACKUP:") === 0) {
           try {
             const parsed = JSON.parse(window.name.slice("ES_BACKUP:".length));
@@ -1253,17 +1374,12 @@
 
       /* ------------------------------------------------------------------
          FORMATAÇÃO DE REFERÊNCIAS BÍBLICAS PARA LEITURA EM VOZ ALTA
-         Exemplos:
-           "João 6:3"            -> "João capítulo 6 versículo 3"
-           "Salmos 2:1-5"        -> "Salmos capítulo 2 versículos de 1 a 5"
-           "2 Timóteo 3:16, 17"  -> "Segundo Timóteo capítulo 3 versículos 16 e 17"
          ------------------------------------------------------------------ */
       function formatBibleRefsForSpeech(text) {
         if (!text) return "";
 
         let out = text;
 
-        // 0) Livros bíblicos numerados (ex: "2 João" -> "Segundo João", "2 Timóteo" -> "Segundo Timóteo")
         const ordinalMasc = { "1": "Primeiro", "2": "Segundo", "3": "Terceiro" };
         const ordinalFem = { "1": "Primeira", "2": "Segunda", "3": "Terceira" };
         const mascBooks = "(?:Samuel|Reis|Crônicas|Cronicas|Coríntios|Corintios|Tessalonicenses|Timóteo|Timoteo|Pedro|João|Joao)";
@@ -1276,17 +1392,14 @@
           return `${ordinalFem[num]} ${book}`;
         });
 
-        // 1) Intervalo: "capítulo:v1-v2" -> "capítulo X versículos de v1 a v2"
         out = out.replace(/(\d+)\s*:\s*(\d+)\s*[-–—]\s*(\d+)/g, (_, cap, v1, v2) => {
           return `capítulo ${cap} versículos de ${v1} a ${v2}`;
         });
 
-        // 2) Lista com vírgula: "capítulo:v1, v2" -> "capítulo X versículos v1 e v2"
         out = out.replace(/(\d+)\s*:\s*(\d+)\s*,\s*(\d+)/g, (_, cap, v1, v2) => {
           return `capítulo ${cap} versículos ${v1} e ${v2}`;
         });
 
-        // 3) Versículo único: "capítulo:v1" -> "capítulo X versículo v1"
         out = out.replace(/(\d+)\s*:\s*(\d+)/g, (_, cap, v1) => {
           return `capítulo ${cap} versículo ${v1}`;
         });
@@ -1319,6 +1432,7 @@
       }
 
       function renderProgressAndGrid() {
+        const LESSONS = getLessons();
         const total = LESSONS.length;
         const done = state.completedDays.length;
         const percent = Math.round((done / total) * 100);
@@ -1366,11 +1480,11 @@
       }
 
       function renderLesson() {
+        const LESSONS = getLessons();
         const lesson = LESSONS[state.activeDayId];
         els.lessonBadge.textContent = `${lesson.fullDay} • ${lesson.date}`;
         els.lessonTitle.textContent = lesson.title;
 
-        // Verso para Memorizar (Sábado)
         if (lesson.memoryVerse) {
           els.memoryVerseBox.classList.remove("hidden");
           els.memoryVerseText.textContent = lesson.memoryVerse.text;
@@ -1379,10 +1493,8 @@
           els.memoryVerseBox.classList.add("hidden");
         }
 
-        // Referência bíblica
         els.bibleRefText.textContent = lesson.bibleRef;
 
-        // Explicação do Professor
         els.teacherExplanation.innerHTML = "";
         lesson.teacher.forEach((paragraph) => {
           const p = document.createElement("p");
@@ -1390,15 +1502,12 @@
           els.teacherExplanation.appendChild(p);
         });
 
-        // Dica Prática e Reflexão
         els.practicalTip.textContent = lesson.tip;
         els.reflectionQuestion.textContent = lesson.reflection;
 
-        // Anotações salvas
         els.notesTextarea.value = state.notes[String(lesson.id)] || "";
         els.saveStatus.classList.remove("visible");
 
-        // Texto do botão de conclusão
         const isLast = lesson.id === LESSONS.length - 1;
         const alreadyDone = state.completedDays.includes(lesson.id);
         if (isLast) {
@@ -1410,12 +1519,25 @@
             ? `Ir para ${LESSONS[lesson.id + 1].fullDay}`
             : "Concluir e liberar próximo dia";
         }
+
+        const hasPrev = state.activeWeekIdx > 0;
+        const hasNext = state.activeWeekIdx < WEEKS.length - 1;
+        const showNext = isLast && hasNext;
+        const showPrev = hasPrev;
+
+        if (els.weekNavBar && els.prevWeekBtn && els.nextWeekBtn) {
+          els.prevWeekBtn.classList.toggle("hidden", !showPrev);
+          els.nextWeekBtn.classList.toggle("hidden", !showNext);
+          els.weekNavBar.classList.toggle("hidden", !showPrev && !showNext);
+        }
       }
 
       function renderCompletion() {
+        const week = getCurrentWeek();
+        const LESSONS = getLessons();
         els.completionTitle.textContent = "Parabéns!";
         els.completionSubtitle.textContent =
-          "Você completou todos os 7 dias da lição “Bênçãos da palavra profética” (19/12/2026 a 25/12/2026). Que a luz das Escrituras continue guiando seus passos até a volta de Jesus!";
+          `Você completou todos os 7 dias da lição “${week.title}” (${week.period}). Que a luz das Escrituras continue guiando seus passos até a volta de Jesus!`;
         els.copyFeedback.textContent = "";
 
         els.summaryList.innerHTML = "";
@@ -1460,6 +1582,7 @@
       }
 
       function handleCompleteDay() {
+        const LESSONS = getLessons();
         stopSpeech();
         const currentId = state.activeDayId;
         if (!state.completedDays.includes(currentId)) {
@@ -1473,6 +1596,20 @@
           state.showingSummary = false;
         } else {
           state.showingSummary = true;
+        }
+        renderView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function switchWeek(newIdx) {
+        if (newIdx < 0 || newIdx >= WEEKS.length) return;
+        stopSpeech();
+        state.activeWeekIdx = newIdx;
+        state.showingSummary = false;
+        state.activeDayId = 0;
+        const subtitleEl = document.querySelector(".brand-text p");
+        if (subtitleEl) {
+          subtitleEl.textContent = getCurrentWeek().subtitle;
         }
         renderView();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1517,7 +1654,7 @@
         }
         stopSpeech();
 
-        const lesson = LESSONS[state.activeDayId];
+        const lesson = getLessons()[state.activeDayId];
         const teacherCombined = lesson.teacher.join(" ");
         const parts = [
           `${lesson.fullDay}, ${lesson.date}.`,
@@ -1532,7 +1669,6 @@
           `Dica prática para hoje: ${lesson.tip}`
         );
 
-        // Converte referências bíblicas (ex: "João 6:3", "2 Timóteo 3:16, 17") apenas para o áudio
         const textToRead = formatBibleRefsForSpeech(parts.join(" "));
 
         const utterance = new SpeechSynthesisUtterance(textToRead);
@@ -1581,10 +1717,12 @@
          COPIAR RESUMO (compatível com iframe)
          ------------------------------------------------------------------ */
       function buildCopyText() {
+        const week = getCurrentWeek();
+        const LESSONS = getLessons();
         const lines = [
-          `Escola Sabatina — Bênçãos da palavra profética`,
+          `Escola Sabatina — ${week.title}`,
           `Resumo do estudo semanal`,
-          `Período: Sábado, 19/12/2026 a Sexta-feira, 25/12/2026`,
+          `Período: ${week.period}`,
           ``
         ];
         LESSONS.forEach((lesson) => {
@@ -1629,6 +1767,17 @@
 
         if (els.completeDayBtn) {
           els.completeDayBtn.addEventListener("click", handleCompleteDay);
+        }
+
+        if (els.prevWeekBtn) {
+          els.prevWeekBtn.addEventListener("click", () => {
+            switchWeek(state.activeWeekIdx - 1);
+          });
+        }
+        if (els.nextWeekBtn) {
+          els.nextWeekBtn.addEventListener("click", () => {
+            switchWeek(state.activeWeekIdx + 1);
+          });
         }
 
         if (els.listenBtn) els.listenBtn.addEventListener("click", startSpeech);
