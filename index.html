@@ -1522,7 +1522,8 @@
 
         const hasPrev = state.activeWeekIdx > 0;
         const hasNext = state.activeWeekIdx < WEEKS.length - 1;
-        const showNext = isLast && hasNext;
+        const isFriday = lesson.id === 6;
+        const showNext = hasNext && (isFriday || state.completedDays.length >= LESSONS.length);
         const showPrev = hasPrev;
 
         if (els.weekNavBar && els.prevWeekBtn && els.nextWeekBtn) {
