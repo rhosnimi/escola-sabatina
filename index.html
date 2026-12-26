@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8" />
@@ -1377,28 +1377,6 @@
         } catch (e) {}
       }
 
-      async function syncRemoteWeeks() {
-        const headerEl = document.querySelector(".site-header");
-        const feedUrl = (headerEl && headerEl.getAttribute("data-feed-url")) || "lessons.json";
-        if (typeof fetch !== "function") return;
-        try {
-          const resp = await fetch(`${feedUrl}${feedUrl.includes("?") ? "&" : "?"}t=${Date.now()}`, {
-            cache: "no-store"
-          });
-          if (!resp.ok) return;
-          const data = await resp.json();
-          const list = Array.isArray(data) ? data : data && data.weeks;
-          if (!Array.isArray(list) || list.length === 0) return;
-          safeSetStorage(FEED_CACHE_KEY, JSON.stringify(list));
-          mergeRemoteWeeks(list);
-          const subtitleEl = document.querySelector(".brand-text p");
-          if (subtitleEl) subtitleEl.textContent = getCurrentWeek().subtitle;
-          renderView();
-        } catch (e) {
-          // Mantém o cache local ou as semanas embutidas em WEEKS se offline
-        }
-      }
-
       /* ------------------------------------------------------------------
          CHAVES DE PERSISTÊNCIA (localStorage + Cookie + window.name)
          ------------------------------------------------------------------ */
@@ -1946,32 +1924,6 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      function switchWeek(newIdx) {
-        if (newIdx < 0 || newIdx >= WEEKS.length) return;
-        const currentQuarter = getQuarterKey(getCurrentWeek());
-        const targetQuarter = getQuarterKey(WEEKS[newIdx]);
-
-        // Impede voltar para um trimestre anterior
-        if (newIdx < activeWeekIdx && targetQuarter !== currentQuarter) return;
-
-        stopSpeech();
-        persistAll();
-        activeWeekIdx = newIdx;
-
-        // Ao entrar em um novo trimestre, apaga o progresso e anotações do trimestre anterior
-        if (targetQuarter && targetQuarter !== currentQuarter) {
-          purgeOtherQuarters(targetQuarter);
-        }
-
-        syncStateWithActiveWeek();
-        const subtitleEl = document.querySelector(".brand-text p");
-        if (subtitleEl) {
-          subtitleEl.textContent = getCurrentWeek().subtitle;
-        }
-        renderView();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
       /* ------------------------------------------------------------------
          LEITOR EM VOZ ALTA (Web Speech API pt-BR)
          ------------------------------------------------------------------ */
@@ -2119,9 +2071,47 @@
           });
         }
 
+        if (els.notesTextarea) {
+          els.notesTextarea.addEventListener("input", handleNotesInput);
+        }
+
+        if (els.completeDayBtn) {
+          els.completeDayBtn.addEventListener("click", handleCompleteDay);
+        }
+
+        if (els.prevWeekBtn) {
+          els.prevWeekBtn.addEventListener("click", () => {
+            switchWeek(activeWeekIdx - 1);
+          });
+        }
+
+        if (els.listenBtn) els.listenBtn.addEventListener("click", startSpeech);
+        if (els.pauseBtn) els.pauseBtn.addEventListener("click", pauseSpeech);
+        if (els.resumeBtn) els.resumeBtn.addEventListener("click", resumeSpeech);
+        if (els.stopBtn) els.stopBtn.addEventListener("click", stopSpeech);
+        if (els.speedSelect) {
+          els.speedSelect.addEventListener("change", () => {
+            if (isSpeaking) {
+              stopSpeech();
+              startSpeech();
+            }
+          });
+        }
+
         if (els.syncLessonBtn) {
           els.syncLessonBtn.addEventListener("click", () => {
             syncRemoteWeeks({ showFeedback: true });
+          });
+        }
+        if (els.notesTextarea) {
+          els.notesTextarea.addEventListener("input", handleNotesInput);
+        }
+        if (els.completeDayBtn) {
+          els.completeDayBtn.addEventListener("click", handleCompleteDay);
+        }
+        if (els.prevWeekBtn) {
+          els.prevWeekBtn.addEventListener("click", () => {
+            switchWeek(activeWeekIdx - 1);
           });
         }
         if (els.nextWeekBtn) {
@@ -2132,6 +2122,19 @@
         if (els.summaryNextWeekBtn) {
           els.summaryNextWeekBtn.addEventListener("click", () => {
             switchWeek(activeWeekIdx + 1);
+          });
+        }
+
+        if (els.listenBtn) els.listenBtn.addEventListener("click", startSpeech);
+        if (els.pauseBtn) els.pauseBtn.addEventListener("click", pauseSpeech);
+        if (els.resumeBtn) els.resumeBtn.addEventListener("click", resumeSpeech);
+        if (els.stopBtn) els.stopBtn.addEventListener("click", stopSpeech);
+        if (els.speedSelect) {
+          els.speedSelect.addEventListener("change", () => {
+            if (isSpeaking) {
+              stopSpeech();
+              startSpeech();
+            }
           });
         }
 
